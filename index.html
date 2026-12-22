@@ -194,7 +194,7 @@ a{color:var(--accent)}
 
   <div class="card">
     <h2>Sync to GitHub</h2>
-    <p class="muted">Your notes and progress are saved as a JSON file in a GitHub repository, so you can open the app from any device. Only you can write to it, using your token. Create a fine-grained personal access token with <em>Contents: Read and write</em> access to just that repository.</p>
+    <p class="muted">Your notes and progress are saved as a JSON file in a GitHub repository, so anyone with the link sees your progress automatically (read-only). Only you can save changes, using your token on your own laptop. Create a fine-grained personal access token with <em>Contents: Read and write</em> access to just that repository.</p>
     <p class="muted">Security note: the token is stored in this browser's local storage. Use it only on devices you trust, and revoke it on GitHub if a device is lost.</p>
     <div id="ghForm">
     <label class="small">GitHub owner (user or org)</label>
@@ -956,9 +956,11 @@ let state = {completed:{}, notes:{}, quizHistory:[]};
 function loadState(){
   try{ const raw = localStorage.getItem(KEY); if(raw) state = Object.assign(state, JSON.parse(raw)); }catch(e){}
 }
-function saveState(){
+function saveState(dirty=true){
+  state.dirty = dirty;
   try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
 }
+function cleanState(){ const c = Object.assign({}, state); delete c.dirty; return c; }
 function getGH(){ try{ return JSON.parse(localStorage.getItem(GHKEY)||'{}'); }catch(e){ return {}; } }
 function setGH(v){ try{ localStorage.setItem(GHKEY, JSON.stringify(v)); }catch(e){} }
 
@@ -1183,6 +1185,8 @@ fillGHForm(getGH());
 document.getElementById('ghSave').addEventListener('click', async ()=>{
   const g = readGHForm();
   if(!g.owner||!g.repo||!g.token){ ghMsg('Enter owner, repo and token first.', false); return; }
+  const hasData = Object.values(state.completed).some(Boolean) || Object.values(state.notes).some(v=>v&&v.trim()) || state.quizHistory.length>0;
+  if(!hasData && !confirm('This browser has no progress yet. Saving now will REPLACE your GitHub progress with an empty file. Click Cancel, then use "Load latest" instead. Continue anyway?')) return;
   setGH(g);
   ghMsg('Saving...', true);
   try{
@@ -1190,11 +1194,12 @@ document.getElementById('ghSave').addEventListener('click', async ()=>{
     const get = await fetch(ghUrl(g)+'?ref='+encodeURIComponent(g.branch), {headers: ghHeaders(g)});
     if(get.ok){ sha = (await get.json()).sha; }
     else if(get.status!==404){ throw new Error('Read failed ('+get.status+'). Check the token and repo access.'); }
-    const body = {message:'Update IASSC progress '+new Date().toISOString(), content:b64encode(JSON.stringify(state,null,2)), branch:g.branch};
+    const body = {message:'Update IASSC progress '+new Date().toISOString(), content:b64encode(JSON.stringify(cleanState(),null,2)), branch:g.branch};
     if(sha) body.sha = sha;
     const put = await fetch(ghUrl(g), {method:'PUT', headers:Object.assign({'Content-Type':'application/json'},ghHeaders(g)), body:JSON.stringify(body)});
     if(!put.ok){ const t = await put.text(); throw new Error('Save failed ('+put.status+'). '+t.slice(0,160)); }
     ghMsg('Saved to GitHub at '+new Date().toLocaleTimeString()+'.', true);
+    saveState(false);
     setConnected(true);
     document.getElementById('syncStatus').textContent = 'Synced to GitHub';
   }catch(err){ ghMsg(err.message, false); }
@@ -1210,7 +1215,7 @@ document.getElementById('ghLoad').addEventListener('click', async ()=>{
     if(!res.ok) throw new Error('Load failed ('+res.status+').');
     const data = await res.json();
     state = Object.assign({completed:{},notes:{},quizHistory:[]}, JSON.parse(b64decode(data.content)));
-    saveState(); renderSectList(); renderSect(); renderProgress();
+    saveState(false); renderSectList(); renderSect(); renderProgress();
     ghMsg('Loaded from GitHub.', true);
     setConnected(true);
     document.getElementById('syncStatus').textContent = 'Synced to GitHub';
@@ -1233,11 +1238,31 @@ async function ghTest(){
 }
 document.getElementById('ghForget').addEventListener('click',()=>{ setGH({}); fillGHForm({}); setConnected(false); ghMsg('Disconnected. Token removed from this device.', true); });
 
+/* ============ AUTO-LOAD (read-only, public file, no token) ============ */
+const CLOUD = {owner:'abhi098', repo:'iassc-study', branch:'main', path:'data/iassc-progress.json'};
+async function autoLoad(){
+  if(state.dirty){
+    document.getElementById('syncStatus').textContent = 'Unsaved changes on this device';
+    return false;
+  }
+  try{
+    const url = 'https://raw.githubusercontent.com/'+CLOUD.owner+'/'+CLOUD.repo+'/'+CLOUD.branch+'/'+CLOUD.path+'?t='+Date.now();
+    const r = await fetch(url, {cache:'no-store'});
+    if(!r.ok) return false;
+    const data = await r.json();
+    state = Object.assign({completed:{},notes:{},quizHistory:[]}, data);
+    saveState(false);
+    document.getElementById('syncStatus').textContent = 'Progress loaded from GitHub';
+    return true;
+  }catch(e){ return false; }
+}
+
 /* ============ INIT ============ */
 loadState();
 function setHdr(){ document.documentElement.style.setProperty('--hdr', document.querySelector('header.top').offsetHeight+'px'); }
 setHdr(); window.addEventListener('resize', setHdr);
 renderSectList(); renderRefs(); renderProgress(); if(getGH().token && getGH().owner && getGH().repo) setConnected(true);
+autoLoad().then(ok=>{ if(ok){ renderSectList(); renderProgress(); } });
 </script>
 </body>
 </html>
