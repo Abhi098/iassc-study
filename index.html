@@ -955,6 +955,7 @@ const GHKEY = 'iassc-gh-settings';
 let state = {completed:{}, notes:{}, quizHistory:[]};
 function loadState(){
   try{ const raw = localStorage.getItem(KEY); if(raw) state = Object.assign(state, JSON.parse(raw)); }catch(e){}
+  state.dirty = false;
 }
 function saveState(dirty=true){
   state.dirty = dirty;
