@@ -1202,6 +1202,7 @@ document.getElementById('ghSave').addEventListener('click', async ()=>{
     const body = {message:'Update IASSC progress '+new Date().toISOString(), content:b64encode(JSON.stringify(cleanState(),null,2)), branch:g.branch};
     if(sha) body.sha = sha;
     const put = await fetch(ghUrl(g), {method:'PUT', headers:Object.assign({'Content-Type':'application/json'},ghHeaders(g)), body:JSON.stringify(body)});
+    if(put.status===409){ ghMsg('Another save was running. Retrying with the latest version...', true); setTimeout(()=>document.getElementById('ghSave').click(), 1000); return; }
     if(!put.ok){ const t = await put.text(); throw new Error('Save failed ('+put.status+'). '+t.slice(0,160)); }
     ghMsg('Saved to GitHub at '+new Date().toLocaleTimeString()+'.', true);
     saveState(false);
