@@ -109,7 +109,7 @@ a{color:var(--accent)}
 #login{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
 #login.hidden{display:none}
 #login form{width:100%;max-width:400px;margin:0}
-#login input[type=password],#ghConnected input[type=password],#ghToken{width:100%;font-size:16px}
+#login input[type=password],#login input[type=text],#pwUser,#ghConnected input[type=password],#ghToken{width:100%;font-size:16px}
 #login .btn{width:100%}
 label.check{display:flex;gap:8px;align-items:center;margin:12px 0}
 </style>
@@ -118,8 +118,9 @@ label.check{display:flex;gap:8px;align-items:center;margin:12px 0}
 <div id="login" class="hidden" role="dialog" aria-modal="true" aria-labelledby="loginH">
   <form class="card" id="loginForm">
     <h2 id="loginH">IASSC Black Belt: log in</h2>
-    <p class="muted">Enter your password to load your progress and save changes from this device.</p>
-    <input type="text" name="username" value="iassc-study" autocomplete="username" class="hidden" tabindex="-1" aria-hidden="true">
+    <p class="muted">Enter your username and password to load your progress and save changes from this device.</p>
+    <label class="small" for="loginUser">Username</label>
+    <input type="text" id="loginUser" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
     <label class="small" for="loginPw">Password</label>
     <input type="password" id="loginPw" autocomplete="current-password">
     <label class="check"><input type="checkbox" id="loginKeep" checked> Keep me logged in on this device</label>
@@ -234,7 +235,8 @@ label.check{display:flex;gap:8px;align-items:center;margin:12px 0}
       <h3 id="pwH">Create your login password</h3>
       <p class="muted" id="pwHint"></p>
       <form id="pwForm">
-        <input type="text" name="username" value="iassc-study" autocomplete="username" class="hidden" tabindex="-1" aria-hidden="true">
+        <label class="small" for="pwUser">Username</label>
+        <input type="text" id="pwUser" name="username" value="appuseth" autocomplete="username" readonly>
         <label class="small" for="pw1">New password (at least 14 characters)</label>
         <input type="password" id="pw1" autocomplete="new-password">
         <label class="small" for="pw2">Type it again</label>
@@ -1329,20 +1331,21 @@ document.getElementById('ghSyncNow').addEventListener('click', async ()=>{ await
 document.getElementById('ghForget').addEventListener('click',()=>{ setGH({}); syncErr=''; setConnected(false); showSync(); ghMsg('Logged out on this device.', true); if(vault) showLogin(true); });
 /* ============ LOGIN: the token is stored encrypted (PBKDF2 + AES-GCM), never in plain text ============ */
 const LOGIN_API = API.replace(CLOUD.path, 'data/login.json'), LOGIN_RAW = RAW.replace(CLOUD.path, 'data/login.json');
-const ITER = 1000000;
+const ITER = 1000000, USERNAME = 'appuseth';
 let vault = null;
 const toB64 = u=>btoa(String.fromCharCode(...new Uint8Array(u))), fromB64 = s=>Uint8Array.from(atob(s), c=>c.charCodeAt(0));
-async function pwKey(pw, salt, iter){
-  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw.normalize('NFKC').trim()), 'PBKDF2', false, ['deriveKey']);
+// The username is part of the key, so both must be right to unlock
+async function pwKey(user, pw, salt, iter){
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(user.trim().toLowerCase()+'\n'+pw.normalize('NFKC').trim()), 'PBKDF2', false, ['deriveKey']);
   return crypto.subtle.deriveKey({name:'PBKDF2', hash:'SHA-256', salt, iterations:iter}, k, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
 }
 async function lockToken(token, pw){
   const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
-  const ct = await crypto.subtle.encrypt({name:'AES-GCM', iv}, await pwKey(pw, salt, ITER), new TextEncoder().encode(token));
+  const ct = await crypto.subtle.encrypt({name:'AES-GCM', iv}, await pwKey(USERNAME, pw, salt, ITER), new TextEncoder().encode(token));
   return {v:1, iter:ITER, salt:toB64(salt), iv:toB64(iv), ct:toB64(ct)};
 }
-async function unlockToken(v, pw){
-  const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:fromB64(v.iv)}, await pwKey(pw, fromB64(v.salt), v.iter), fromB64(v.ct));
+async function unlockToken(v, user, pw){
+  const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:fromB64(v.iv)}, await pwKey(user, pw, fromB64(v.salt), v.iter), fromB64(v.ct));
   return new TextDecoder().decode(pt);
 }
 // Returns {sha, vault}; vault is null when no password has been set yet
@@ -1361,12 +1364,12 @@ function showVault(){
   document.getElementById('openLogin').classList.toggle('hidden', !vault);
   document.getElementById('tokenBox').open = !vault;
   document.getElementById('pwH').textContent = vault ? 'Change your login password' : 'Create your login password';
-  document.getElementById('pwHint').textContent = vault ? 'A password is set. Use it to log in on any phone or computer.' : 'Do this once. After that, this password logs you in on any phone or computer.';
+  document.getElementById('pwHint').textContent = vault ? 'A password is set. Use it with the username appuseth to log in on any phone or computer.' : 'Do this once. After that, your username and this password log you in on any phone or computer.';
 }
 function showLogin(on){
   document.getElementById('login').classList.toggle('hidden', !on);
   document.getElementById('loginMsg').textContent=''; document.getElementById('loginPw').value='';
-  if(on) document.getElementById('loginPw').focus();
+  if(on) document.getElementById(document.getElementById('loginUser').value?'loginPw':'loginUser').focus();
 }
 async function initLogin(){
   try{ vault = (await readVault()).vault; }catch(e){ return; }
@@ -1375,12 +1378,12 @@ async function initLogin(){
 }
 document.getElementById('loginForm').addEventListener('submit', async e=>{
   e.preventDefault();
-  const btn=document.getElementById('loginBtn'), msg=document.getElementById('loginMsg'), pw=document.getElementById('loginPw').value;
-  if(!pw){ msg.textContent='Enter your password.'; return; }
+  const btn=document.getElementById('loginBtn'), msg=document.getElementById('loginMsg'), pw=document.getElementById('loginPw').value, user=document.getElementById('loginUser').value;
+  if(!user.trim()||!pw){ msg.textContent='Enter your username and password.'; return; }
   btn.disabled=true; btn.textContent='Logging in...'; msg.textContent='';
   try{
     try{ vault = (await readVault()).vault || vault; }catch(e){}
-    let token; try{ token = await unlockToken(vault, pw); }catch(e){ throw fail('Wrong password. Try again.'); }
+    let token; try{ token = await unlockToken(vault, user, pw); }catch(e){ throw fail('Wrong username or password. Try again.'); }
     if(await connect(token, document.getElementById('loginKeep').checked)) showLogin(false);
     else msg.textContent = 'Password is right, but the GitHub token has expired or was deleted. Choose "Just look around", open Progress and sync, connect with a new token, then save your password again.';
   }catch(err){ msg.textContent = err.message; }
