@@ -959,6 +959,11 @@ function loadState(){
 function saveState(dirty=true){
   state.dirty = dirty;
   try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+  // Auto-save to GitHub a few seconds after a change, when this device is connected
+  if(dirty && getGH().token && getGH().owner && getGH().repo){
+    clearTimeout(window._autoT);
+    window._autoT = setTimeout(()=>{ const b=document.getElementById('ghSave'); if(b) b.click(); }, 2500);
+  }
 }
 function cleanState(){ const c = Object.assign({}, state); delete c.dirty; return c; }
 function getGH(){ try{ return JSON.parse(localStorage.getItem(GHKEY)||'{}'); }catch(e){ return {}; } }
