@@ -1,5 +1,7 @@
 {
-  "completed": {},
+  "completed": {
+    "dmaic": true
+  },
   "notes": {
     "dmaic": "Test2"
   },
