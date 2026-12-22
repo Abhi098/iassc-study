@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IASSC Black Belt: Study and Practice</title>
+<style>
+:root{
+  --bg:#f6f7fb; --card:#ffffff; --ink:#1d2433; --muted:#5b6478; --line:#e2e6ef;
+  --accent:#2357d6; --accent-soft:#e8efff; --ok:#15803d; --ok-soft:#e7f7ee;
+  --bad:#b42318; --bad-soft:#fdecea; --warn:#b45309; --warn-soft:#fff4e0;
+  --radius:12px; --shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.6}
+body{padding-bottom:40px}
+header.top{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 6px}
+.brand h1{font-size:18px;margin:0;font-weight:700}
+.brand .status{font-size:13px;color:var(--muted)}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:6px 0 10px;-webkit-overflow-scrolling:touch}
+nav.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 14px;border-radius:999px;font-size:14px;cursor:pointer}
+nav.tabs button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+main{padding-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+h2{font-size:22px;margin:4px 0 10px}
+h3{font-size:18px;margin:20px 0 8px}
+h4{font-size:16px;margin:16px 0 6px}
+p{margin:8px 0}
+ul,ol{padding-left:22px;margin:6px 0}
+li{margin:4px 0}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+.formula{background:var(--accent-soft);border-left:4px solid var(--accent);padding:10px 12px;border-radius:8px;margin:10px 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;overflow-x:auto;white-space:pre-wrap}
+.example{background:var(--ok-soft);border-left:4px solid var(--ok);padding:10px 12px;border-radius:8px;margin:10px 0}
+.example strong{color:var(--ok)}
+.tip{background:var(--warn-soft);border-left:4px solid var(--warn);padding:10px 12px;border-radius:8px;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1f4fa}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--accent);background:var(--accent);color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;cursor:pointer;font-weight:600}
+.btn.secondary{background:#fff;color:var(--accent)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line);font-weight:500}
+.btn.done{background:var(--ok);border-color:var(--ok)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+textarea,input[type=text],input[type=password],select{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+label.small{font-size:13px;color:var(--muted);display:block;margin:8px 0 4px}
+.badge{display:inline-block;font-size:12px;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+.badge.ok{background:var(--ok-soft);color:var(--ok)}
+.progressbar{height:8px;background:#e9edf5;border-radius:999px;overflow:hidden;margin:8px 0}
+.progressbar>div{height:100%;background:var(--accent);width:0;transition:width .3s}
+.sect-list{display:grid;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.acc-head{width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px;cursor:pointer;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.acc-head.open{border-color:var(--accent);background:var(--accent-soft)}
+.acc-body{background:#fff;border:1px solid var(--accent);border-radius:var(--radius);padding:18px;margin:-2px 0 6px;box-shadow:var(--shadow)}
+.acc-right{display:flex;gap:8px;align-items:center}
+.chev{color:var(--muted)}
+.sect-list li{list-style:none}
+/* quiz */
+.opts{display:grid;gap:10px;margin:12px 0}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:16px;cursor:pointer;color:var(--ink)}
+.opt .l{flex:0 0 28px;height:28px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--muted)}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.opt.correct .l{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .l{background:var(--bad);border-color:var(--bad);color:#fff}
+.hint{background:var(--warn-soft);border:1px dashed var(--warn);border-radius:10px;padding:10px 12px;margin:10px 0;color:#7a4306}
+.feedback{border-radius:var(--radius);padding:14px;margin:12px 0;border:1px solid var(--line)}
+.feedback.ok{background:var(--ok-soft);border-color:#b7e4c7}
+.feedback.bad{background:var(--bad-soft);border-color:#f6c7c2}
+.meme{display:flex;flex-direction:column;align-items:center;gap:8px;margin:10px 0;text-align:center}
+.meme img{max-width:100%;max-height:260px;border-radius:10px;background:#fff}
+.emoji-gif{font-size:64px;line-height:1;animation:pop 1.2s ease-in-out infinite}
+.emoji-gif.shake{animation:shake .6s ease-in-out 2}
+@keyframes pop{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.15) rotate(-6deg)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px) rotate(-4deg)}75%{transform:translateX(8px) rotate(4deg)}}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent)}
+.hidden{display:none !important}
+.kv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:15px}
+.center{text-align:center}
+.score{font-size:40px;font-weight:800;color:var(--accent)}
+.muted{color:var(--muted);font-size:14px}
+.refrow{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
+.refrow:last-child{border-bottom:0}
+a{color:var(--accent)}
+@media (max-width:600px){
+  .wrap{padding:0 16px}
+  h2{font-size:20px}
+  .btn{width:100%;justify-content:center}
+  .btn-row .btn{flex:1 1 100%}
+  .card{padding:14px}
+  .emoji-gif{font-size:52px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <h1>IASSC Black Belt: Study and Practice</h1>
+      <span class="status" id="syncStatus">Saved on this device</span>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-tab="study" class="active">Study</button>
+      <button data-tab="quiz">Quiz</button>
+      <button data-tab="reference">References</button>
+      <button data-tab="progress">Progress and sync</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- STUDY -->
+<section id="tab-study">
+  <div class="card">
+    <h2>Study material</h2>
+    <p class="muted">Sections follow the IASSC Black Belt syllabus (PeopleCert v1.1) in phase order. Approximate exam weighting: Define 13%, Measure 21%, Analyze 27%, Improve 17%, Control 22%.</p><p class="muted">Read each section, make notes in the box, then press <strong>Mark as complete</strong>. Progress is saved on this device and can sync to GitHub.</p>
+    <div class="progressbar"><div id="studyBar"></div></div>
+    <p class="muted"><span id="studyCount">0</span> of <span id="studyTotal">0</span> sections complete</p>
+  </div>
+  <ul class="sect-list" id="sectList"></ul>
+</section>
+
+<!-- QUIZ -->
+<section id="tab-quiz" class="hidden">
+  <div class="card" id="quizStart">
+    <h2>Practice quiz</h2>
+    <p class="muted">Choose a set. Each set follows the timing from the practice test. Aim for 80% or higher.</p>
+    <div class="btn-row">
+      <button class="btn" data-set="easy">Easy set (40 Qs, 50 min)</button>
+      <button class="btn" data-set="medium">Medium set (60 Qs, 95 min)</button>
+      <button class="btn" data-set="difficult">Difficult set (40 Qs, 75 min)</button>
+    </div>
+    <p class="muted">Closed book. A basic calculator is allowed. Use the Hint button only if you are stuck.</p>
+  </div>
+  <div class="card hidden" id="quizRun">
+    <div class="btn-row" style="justify-content:space-between">
+      <span class="badge" id="qMeta"></span>
+      <span class="timer" id="qTimer"></span>
+    </div>
+    <div class="progressbar"><div id="qBar"></div></div>
+    <p class="muted" id="qCount"></p>
+    <h3 id="qText" style="margin-top:6px"></h3>
+    <div class="opts" id="qOpts"></div>
+    <div class="btn-row">
+      <button class="btn secondary" id="qHint">Show hint</button>
+      <button class="btn ghost hidden" id="qNext">Next question</button>
+      <button class="btn ghost" id="qQuit">End set</button>
+    </div>
+    <div class="hint hidden" id="qHintBox"></div>
+    <div id="qFeedback"></div>
+  </div>
+  <div class="card hidden" id="quizResult"></div>
+</section>
+
+<!-- REFERENCES -->
+<section id="tab-reference" class="hidden">
+  <div class="card">
+    <h2>References and videos</h2>
+    <p class="muted">Each topic links to a YouTube search for current IASSC and Six Sigma videos. I could not confirm which single video is the newest, so the search results are the reliable link. Set the upload-date filter to "This year" to see the latest.</p>
+    <p class="muted">Official reference: <a href="https://iassc.org/" target="_blank" rel="noopener">IASSC (iassc.org)</a>. Check the current Body of Knowledge there before your exam.</p>
+  </div>
+  <div class="card" id="refList"></div>
+</section>
+
+<!-- PROGRESS & SYNC -->
+<section id="tab-progress" class="hidden">
+  <div class="card">
+    <h2>Progress</h2>
+    <div class="kv"><span>Study sections completed</span><strong id="pStudy">0</strong></div>
+    <div class="kv"><span>Quiz sets taken</span><strong id="pQuiz">0</strong></div>
+    <div class="kv"><span>Best quiz score</span><strong id="pBest">-</strong></div>
+    <div class="btn-row">
+      <button class="btn secondary" id="exportBtn">Export backup (JSON)</button>
+      <label class="btn ghost" style="cursor:pointer">Import backup<input type="file" id="importFile" accept="application/json" class="hidden"></label>
+      <button class="btn ghost" id="resetBtn">Reset progress</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Sync to GitHub</h2>
+    <p class="muted">Your notes and progress are saved as a JSON file in a GitHub repository, so you can open the app from any device. Only you can write to it, using your token. Create a fine-grained personal access token with <em>Contents: Read and write</em> access to just that repository.</p>
+    <p class="muted">Security note: the token is stored in this browser's local storage. Use it only on devices you trust, and revoke it on GitHub if a device is lost.</p>
+    <div id="ghForm">
+    <label class="small">GitHub owner (user or org)</label>
+    <input type="text" id="ghOwner" placeholder="e.g. abhi-altaienture">
+    <label class="small">Repository name</label>
+    <input type="text" id="ghRepo" placeholder="e.g. iassc-study">
+    <label class="small">Branch</label>
+    <input type="text" id="ghBranch" value="main">
+    <label class="small">File path in repo</label>
+    <input type="text" id="ghPath" value="data/iassc-progress.json">
+    <label class="small">Personal access token</label>
+    <input type="password" id="ghToken" placeholder="github_pat_...">
+    <div class="btn-row">
+      <button class="btn" id="ghSave">Save to GitHub</button>
+      <button class="btn secondary" id="ghLoad">Load from GitHub</button>
+      <button class="btn ghost" id="ghForget">Forget token on this device</button>
+    </div>
+    </div>
+    <div id="ghConnected" class="hidden"></div>
+    <p class="muted" id="ghMsg"></p>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ============ CONFIG ============ */
+// Paste direct .gif links here (Tenor or Giphy "media" URLs). Leave empty to use the built-in animated fallbacks.
+const GIFS = {
+  wrong: [
+    // "https://...gif", ...  (6 to 7 links)
+  ],
+  right: [
+    // "https://...gif", ...  (2 to 3 links)
+  ]
+};
+const WRONG_FALLBACK = [
+  {e:"🏏", t:"Out for a duck! Next over mein wapas aao, champion."},
+  {e:"☕", t:"Chai break ka time hai, phir se try karte hain."},
+  {e:"🪔", t:"Haar se nirash mat ho. Black Belt aise hi banta hai."},
+  {e:"🛺", t:"Auto jaisa ulta-seedha raasta, par manzil pakki hai!"},
+  {e:"🎬", t:"Picture abhi baaki hai, mere dost!"},
+  {e:"🥭", t:"Thoda sabr rakho, meeta phal aata hai. Sahi jawab aayega."},
+  {e:"🚆", t:"Train late hai, par pahunchegi zaroor. Dobara try karo."}
+];
+const RIGHT_FALLBACK = [
+  {e:"🎉", t:"Shabaash! Ekdum sahi jawab."},
+  {e:"🙌", t:"Kya baat hai! Bollywood hero wali entry."},
+  {e:"🏆", t:"Bahut badhiya. Black Belt material!"}
+];
+const SET_TIMES = {easy:50, medium:95, difficult:75};
+const PASS = 0.8;
+
+/* ============ DATA ============ */
+const QUESTIONS = {"easy": [{"id": "easy-1", "set": "Easy", "num": 1, "q": "What does DMAIC stand for?", "options": [{"letter": "A", "text": "Design, Measure, Analyze, Implement, Check"}, {"letter": "B", "text": "Define, Measure, Analyze, Improve, Control"}, {"letter": "C", "text": "Define, Monitor, Assess, Improve, Close"}, {"letter": "D", "text": "Develop, Measure, Act, Improve, Control"}], "answer": "B", "explanation": "DMAIC stands for Define, Measure, Analyze, Improve, Control, the five phases of a Six Sigma project.", "hint": "Remember the five phases in order: Define, Measure, Analyze, Improve, Control."}, {"id": "easy-2", "set": "Easy", "num": 2, "q": "What is the main goal of Six Sigma?", "options": [{"letter": "A", "text": "Reduce process variation and defects"}, {"letter": "B", "text": "Increase headcount"}, {"letter": "C", "text": "Add more inspection steps"}, {"letter": "D", "text": "Speed up work regardless of quality"}], "answer": "A", "explanation": "Six Sigma reduces process variation, which means fewer defects reach the customer.", "hint": "Six Sigma is about reducing variation and defects."}, {"id": "easy-3", "set": "Easy", "num": 3, "q": "What is the main goal of Lean?", "options": [{"letter": "A", "text": "Increase inventory buffers"}, {"letter": "B", "text": "Add inspection steps"}, {"letter": "C", "text": "Eliminate waste and improve flow"}, {"letter": "D", "text": "Maximize batch sizes"}], "answer": "C", "explanation": "Lean removes non-value-added steps so work flows faster with less effort.", "hint": "Lean is about removing waste and making work flow smoothly."}, {"id": "easy-4", "set": "Easy", "num": 4, "q": "What does VOC stand for?", "options": [{"letter": "A", "text": "Value of Cost"}, {"letter": "B", "text": "Volume of Customers"}, {"letter": "C", "text": "Variation of Control"}, {"letter": "D", "text": "Voice of the Customer"}], "answer": "D", "explanation": "VOC is the Voice of the Customer: their stated and unstated needs.", "hint": "V-O-C stands for Voice of the Customer."}, {"id": "easy-5", "set": "Easy", "num": 5, "q": "A value-added activity is one that:", "options": [{"letter": "A", "text": "The customer is willing to pay for"}, {"letter": "B", "text": "Inspects the product"}, {"letter": "C", "text": "Moves material between areas"}, {"letter": "D", "text": "Waits for approval"}], "answer": "A", "explanation": "A value-added step is one the customer would pay for. It changes the product’s form, fit or function, and is done right the first time. Inspection, moving and waiting are all waste.", "hint": "Ask: would the customer pay for this step?"}, {"id": "easy-6", "set": "Easy", "num": 6, "q": "Waiting two days for a manager’s signature is which type of waste?", "options": [{"letter": "A", "text": "Motion"}, {"letter": "B", "text": "Waiting"}, {"letter": "C", "text": "Overproduction"}, {"letter": "D", "text": "Defects"}], "answer": "B", "explanation": "Idle time spent waiting for people, information or approvals is the waste of Waiting.", "hint": "Think about idle time spent waiting for someone else to act."}, {"id": "easy-7", "set": "Easy", "num": 7, "q": "What should a good problem statement NOT contain?", "options": [{"letter": "A", "text": "What is wrong"}, {"letter": "B", "text": "Where and when it happens"}, {"letter": "C", "text": "Its measurable impact"}, {"letter": "D", "text": "An assumed root cause or solution"}], "answer": "D", "explanation": "A problem statement says what is wrong, where, when and how big. Naming a cause or solution too early biases the team.", "hint": "A good problem statement describes what, where, when and how big, but not the cause or the fix."}, {"id": "easy-8", "set": "Easy", "num": 8, "q": "The Pareto principle says that most effects come from a few causes, usually stated as:", "options": [{"letter": "A", "text": "50/50"}, {"letter": "B", "text": "90/10"}, {"letter": "C", "text": "80/20"}, {"letter": "D", "text": "70/30"}], "answer": "C", "explanation": "About 80% of effects come from about 20% of causes, so you fix the “vital few” first.", "hint": "The Pareto rule says a small share of causes drives most effects."}, {"id": "easy-9", "set": "Easy", "num": 9, "q": "Which of these is continuous data?", "options": [{"letter": "A", "text": "Temperature"}, {"letter": "B", "text": "Number of complaints"}, {"letter": "C", "text": "Pass/fail result"}, {"letter": "D", "text": "Product color"}], "answer": "A", "explanation": "Temperature can take any value on a scale. The other options are counts or categories.", "hint": "Continuous data is measured on a scale, so it can take any value."}, {"id": "easy-10", "set": "Easy", "num": 10, "q": "What does standard deviation measure?", "options": [{"letter": "A", "text": "The center of the data"}, {"letter": "B", "text": "The spread of the data"}, {"letter": "C", "text": "The shape of the distribution"}, {"letter": "D", "text": "The sample size"}], "answer": "B", "explanation": "Standard deviation measures how spread out the data is around the mean.", "hint": "Standard deviation tells you how far values typically sit from the mean."}, {"id": "easy-11", "set": "Easy", "num": 11, "q": "What is the range of 4, 9, 2, 7, 5?", "options": [{"letter": "A", "text": "5"}, {"letter": "B", "text": "9"}, {"letter": "C", "text": "7"}, {"letter": "D", "text": "2"}], "answer": "C", "explanation": "Range = max − min = 9 − 2 = 7.", "hint": "Range = largest value minus smallest value."}, {"id": "easy-12", "set": "Easy", "num": 12, "q": "What is the mean of 4, 9, 2, 7, 5?", "options": [{"letter": "A", "text": "5.0"}, {"letter": "B", "text": "5.4"}, {"letter": "C", "text": "7.0"}, {"letter": "D", "text": "4.5"}], "answer": "B", "explanation": "Mean = (4 + 9 + 2 + 7 + 5) ÷ 5 = 27 ÷ 5 = 5.4.", "hint": "Mean = sum of all values divided by how many values there are."}, {"id": "easy-13", "set": "Easy", "num": 13, "q": "In a process map, what does a diamond shape represent?", "options": [{"letter": "A", "text": "Start or end"}, {"letter": "B", "text": "A process step"}, {"letter": "C", "text": "A document"}, {"letter": "D", "text": "A decision"}], "answer": "D", "explanation": "A diamond is a decision point. Ovals mark start and end, and rectangles are process steps.", "hint": "In flowcharts, the diamond is the decision symbol."}, {"id": "easy-14", "set": "Easy", "num": 14, "q": "A Cpk of 1.33 or higher usually means the process is:", "options": [{"letter": "A", "text": "Capable"}, {"letter": "B", "text": "Not capable"}, {"letter": "C", "text": "Out of control"}, {"letter": "D", "text": "Unstable"}], "answer": "A", "explanation": "Cpk ≥ 1.33 is the usual minimum for a capable process: about 4σ fit between the mean and the nearest spec limit.", "hint": "Cpk of 1.33 is the common benchmark for a capable process."}, {"id": "easy-15", "set": "Easy", "num": 15, "q": "What does Gage R&R stand for?", "options": [{"letter": "A", "text": "Range and Resolution"}, {"letter": "B", "text": "Repeatability and Reproducibility"}, {"letter": "C", "text": "Reliability and Repeatability"}, {"letter": "D", "text": "Resolution and Reliability"}], "answer": "B", "explanation": "Repeatability is variation from the gage. Reproducibility is variation between appraisers.", "hint": "Name the two parts: repeatability and reproducibility."}, {"id": "easy-16", "set": "Easy", "num": 16, "q": "A histogram shows:", "options": [{"letter": "A", "text": "The relationship between two variables"}, {"letter": "B", "text": "A process over time"}, {"letter": "C", "text": "The distribution of a single variable"}, {"letter": "D", "text": "Causes ranked by frequency"}], "answer": "C", "explanation": "A histogram shows how one variable’s values are distributed. Scatter plots show relationships, run charts show time, and Pareto charts rank causes.", "hint": "A histogram shows the frequency distribution of one variable."}, {"id": "easy-17", "set": "Easy", "num": 17, "q": "The null hypothesis (H₀) usually states that:", "options": [{"letter": "A", "text": "There is a difference"}, {"letter": "B", "text": "There is no difference or effect"}, {"letter": "C", "text": "The alternative is true"}, {"letter": "D", "text": "The sample is biased"}], "answer": "B", "explanation": "H₀ is the “no change, no difference” status quo. You test whether the data gives enough evidence to reject it.", "hint": "H0 is the status quo: no difference or no effect."}, {"id": "easy-18", "set": "Easy", "num": 18, "q": "Which significance level (α) is most commonly used?", "options": [{"letter": "A", "text": "0.05"}, {"letter": "B", "text": "0.50"}, {"letter": "C", "text": "0.95"}, {"letter": "D", "text": "1.00"}], "answer": "A", "explanation": "α = 0.05 means accepting a 5% risk of a Type I error.", "hint": "The standard alpha taught is 5%."}, {"id": "easy-19", "set": "Easy", "num": 19, "q": "What does a scatter plot show?", "options": [{"letter": "A", "text": "Frequency of categories"}, {"letter": "B", "text": "Defects ranked by size"}, {"letter": "C", "text": "Process stability over time"}, {"letter": "D", "text": "The relationship between two continuous variables"}], "answer": "D", "explanation": "A scatter plot puts one continuous variable on each axis to show how they relate.", "hint": "A scatter plot has one continuous variable on each axis."}, {"id": "easy-20", "set": "Easy", "num": 20, "q": "A fishbone diagram is also called a:", "options": [{"letter": "A", "text": "Pareto chart"}, {"letter": "B", "text": "Ishikawa diagram"}, {"letter": "C", "text": "Gantt chart"}, {"letter": "D", "text": "Histogram"}], "answer": "B", "explanation": "The fishbone is named after Kaoru Ishikawa and is also called a cause-and-effect diagram.", "hint": "The fishbone is named after Kaoru Ishikawa."}, {"id": "easy-21", "set": "Easy", "num": 21, "q": "The “5 Whys” technique is used to:", "options": [{"letter": "A", "text": "Calculate sample size"}, {"letter": "B", "text": "Measure capability"}, {"letter": "C", "text": "Drill down to a root cause"}, {"letter": "D", "text": "Build a control chart"}], "answer": "C", "explanation": "You ask “why?” about five times, until you reach the underlying cause.", "hint": "Keep asking why until you reach the underlying cause."}, {"id": "easy-22", "set": "Easy", "num": 22, "q": "A strong correlation between X and Y shows that:", "options": [{"letter": "A", "text": "X causes Y"}, {"letter": "B", "text": "Y causes X"}, {"letter": "C", "text": "They move together, but cause and effect is not proven"}, {"letter": "D", "text": "Nothing at all"}], "answer": "C", "explanation": "Correlation does not prove causation. A third variable could be driving both.", "hint": "Correlation shows association, not proof of cause."}, {"id": "easy-23", "set": "Easy", "num": 23, "q": "With a positive correlation, as X increases, Y tends to:", "options": [{"letter": "A", "text": "Decrease"}, {"letter": "B", "text": "Increase"}, {"letter": "C", "text": "Stay the same"}, {"letter": "D", "text": "Move randomly"}], "answer": "B", "explanation": "Positive correlation means X and Y rise together.", "hint": "Positive correlation means both variables move in the same direction."}, {"id": "easy-24", "set": "Easy", "num": 24, "q": "If the p-value is less than α, you:", "options": [{"letter": "A", "text": "Reject the null hypothesis"}, {"letter": "B", "text": "Fail to reject the null hypothesis"}, {"letter": "C", "text": "Accept the null hypothesis"}, {"letter": "D", "text": "Must repeat the test"}], "answer": "A", "explanation": "A p-value below α means the result is unlikely if H₀ were true, so you reject H₀. You never “accept” H₀, you only fail to reject it.", "hint": "If p is below alpha, reject H0. You never accept H0."}, {"id": "easy-25", "set": "Easy", "num": 25, "q": "Which is a key rule of brainstorming?", "options": [{"letter": "A", "text": "Judge each idea immediately"}, {"letter": "B", "text": "Aim for many ideas and hold back criticism"}, {"letter": "C", "text": "Only the team leader suggests ideas"}, {"letter": "D", "text": "Limit the session to three ideas"}], "answer": "B", "explanation": "Brainstorming aims for quantity first and holds judgment so people share freely.", "hint": "Brainstorming: generate many ideas first and hold back judgment."}, {"id": "easy-26", "set": "Easy", "num": 26, "q": "What does DOE stand for?", "options": [{"letter": "A", "text": "Design of Experiments"}, {"letter": "B", "text": "Definition of Errors"}, {"letter": "C", "text": "Degree of Efficiency"}, {"letter": "D", "text": "Distribution of Errors"}], "answer": "A", "explanation": "DOE is Design of Experiments: changing inputs on purpose to see their effect on the output.", "hint": "DOE = Design of Experiments."}, {"id": "easy-27", "set": "Easy", "num": 27, "q": "In a DOE, a “factor” is:", "options": [{"letter": "A", "text": "The output being measured"}, {"letter": "B", "text": "A repeat of a run"}, {"letter": "C", "text": "An input variable that is deliberately changed"}, {"letter": "D", "text": "The error term"}], "answer": "C", "explanation": "Factors are the inputs (Xs) set at chosen levels during the experiment.", "hint": "A factor is an input you deliberately change during the experiment."}, {"id": "easy-28", "set": "Easy", "num": 28, "q": "In a DOE, the “response” is:", "options": [{"letter": "A", "text": "An input variable"}, {"letter": "B", "text": "A factor level"}, {"letter": "C", "text": "A block"}, {"letter": "D", "text": "The output (Y) being measured"}], "answer": "D", "explanation": "The response is the output (Y) you measure after each run.", "hint": "The response is the output (Y) you measure."}, {"id": "easy-29", "set": "Easy", "num": 29, "q": "Why run a pilot?", "options": [{"letter": "A", "text": "To test a solution on a small scale before full rollout"}, {"letter": "B", "text": "To skip the Control phase"}, {"letter": "C", "text": "To collect baseline data"}, {"letter": "D", "text": "To write the project charter"}], "answer": "A", "explanation": "A pilot finds problems and confirms results cheaply before full rollout.", "hint": "A pilot tests on a small scale before full rollout."}, {"id": "easy-30", "set": "Easy", "num": 30, "q": "“Kaizen” means:", "options": [{"letter": "A", "text": "Mistake-proofing"}, {"letter": "B", "text": "Continuous improvement"}, {"letter": "C", "text": "Visual management"}, {"letter": "D", "text": "Pull production"}], "answer": "B", "explanation": "Kaizen is Japanese for “change for the better”: small, ongoing improvements.", "hint": "Kaizen means continuous, small improvement."}, {"id": "easy-31", "set": "Easy", "num": 31, "q": "In Y = f(X), Y is:", "options": [{"letter": "A", "text": "An input"}, {"letter": "B", "text": "The error term"}, {"letter": "C", "text": "A constant"}, {"letter": "D", "text": "The output (dependent variable)"}], "answer": "D", "explanation": "Y is the output, and it depends on the inputs (Xs).", "hint": "Y is the output that depends on the inputs (X)."}, {"id": "easy-32", "set": "Easy", "num": 32, "q": "Which tool scores solution options against weighted criteria?", "options": [{"letter": "A", "text": "Control chart"}, {"letter": "B", "text": "Criteria (prioritization) matrix"}, {"letter": "C", "text": "Histogram"}, {"letter": "D", "text": "SIPOC"}], "answer": "B", "explanation": "A criteria (prioritization) matrix, or a Pugh matrix, scores options against weighted criteria.", "hint": "A weighted criteria matrix scores options against criteria."}, {"id": "easy-33", "set": "Easy", "num": 33, "q": "What is the main purpose of the Control phase?", "options": [{"letter": "A", "text": "Sustaining the improvements"}, {"letter": "B", "text": "Defining the problem"}, {"letter": "C", "text": "Finding the root cause"}, {"letter": "D", "text": "Collecting baseline data"}], "answer": "A", "explanation": "Control locks in the gains with control plans, SPC, SOPs and a handover to the process owner.", "hint": "The Control phase sustains the gains with plans and handover."}, {"id": "easy-34", "set": "Easy", "num": 34, "q": "The center line of a control chart represents:", "options": [{"letter": "A", "text": "The specification target"}, {"letter": "B", "text": "The process average"}, {"letter": "C", "text": "The upper specification limit"}, {"letter": "D", "text": "The customer requirement"}], "answer": "B", "explanation": "The center line is the process average calculated from the data, not a spec target.", "hint": "The centre line is the average of the plotted data."}, {"id": "easy-35", "set": "Easy", "num": 35, "q": "Common cause variation is:", "options": [{"letter": "A", "text": "Caused by a specific, assignable event"}, {"letter": "B", "text": "Always outside the control limits"}, {"letter": "C", "text": "The natural, built-in variation of a stable process"}, {"letter": "D", "text": "Always caused by operator error"}], "answer": "C", "explanation": "Common cause variation is the natural noise of a stable process. A describes special cause variation.", "hint": "Common cause variation is the natural, built-in noise of a stable process."}, {"id": "easy-36", "set": "Easy", "num": 36, "q": "What is the first step of 5S?", "options": [{"letter": "A", "text": "Shine"}, {"letter": "B", "text": "Standardize"}, {"letter": "C", "text": "Sustain"}, {"letter": "D", "text": "Sort"}], "answer": "D", "explanation": "The 5S order is Sort, Set in order, Shine, Standardize, Sustain.", "hint": "The first S in 5S is about removing unneeded items."}, {"id": "easy-37", "set": "Easy", "num": 37, "q": "Which of these is a visual management tool?", "options": [{"letter": "A", "text": "Regression analysis"}, {"letter": "B", "text": "Andon light"}, {"letter": "C", "text": "ANOVA"}, {"letter": "D", "text": "Gage R&R"}], "answer": "B", "explanation": "An andon light flags problems visually and right away. The other options are statistical tools.", "hint": "Look for a tool that makes status visible at a glance."}, {"id": "easy-38", "set": "Easy", "num": 38, "q": "What does SOP stand for?", "options": [{"letter": "A", "text": "Standard Operating Procedure"}, {"letter": "B", "text": "Statistical Output Plan"}, {"letter": "C", "text": "Six Sigma Operating Process"}, {"letter": "D", "text": "Special Order Procedure"}], "answer": "A", "explanation": "An SOP is a Standard Operating Procedure: a documented way to do the work consistently.", "hint": "SOP = Standard Operating Procedure."}, {"id": "easy-39", "set": "Easy", "num": 39, "q": "After a project closes, who owns the improved process?", "options": [{"letter": "A", "text": "The Black Belt"}, {"letter": "B", "text": "The Champion"}, {"letter": "C", "text": "The process owner"}, {"letter": "D", "text": "The Master Black Belt"}], "answer": "C", "explanation": "The process owner runs the process and maintains the control plan after the Belt hands it over.", "hint": "Think about who runs the process day to day after the project closes."}, {"id": "easy-40", "set": "Easy", "num": 40, "q": "A process is “in statistical control” when:", "options": [{"letter": "A", "text": "All output is within specification"}, {"letter": "B", "text": "There is no variation at all"}, {"letter": "C", "text": "Cpk is above 2.0"}, {"letter": "D", "text": "Only common cause variation is present"}], "answer": "D", "explanation": "Statistical control means the process is stable, with only common cause variation present. A process can be in control and still miss the spec.", "hint": "In control means stable, with only common cause variation."}], "medium": [{"id": "medium-1", "set": "Medium", "num": 1, "q": "Allowing for the 1.5σ long-term shift, a process running at a 6σ level produces about how many defects per million opportunities?", "options": [{"letter": "A", "text": "66,807"}, {"letter": "B", "text": "6,210"}, {"letter": "C", "text": "233"}, {"letter": "D", "text": "3.4"}], "answer": "D", "explanation": "With the 1.5σ shift, 6σ = 3.4 DPMO. For reference: 3σ = 66,807, 4σ = 6,210, 5σ = 233.", "hint": "6 sigma with the 1.5 sigma shift is 3.4 defects per million."}, {"id": "medium-2", "set": "Medium", "num": 2, "q": "In the Kano model, which features cause dissatisfaction when absent, but add no satisfaction when present?", "options": [{"letter": "A", "text": "Delighters"}, {"letter": "B", "text": "Must-be (basic) requirements"}, {"letter": "C", "text": "Performance requirements"}, {"letter": "D", "text": "Indifferent attributes"}], "answer": "B", "explanation": "Must-be features are expected. Missing them angers customers, but having them earns no extra credit.", "hint": "Must-be features cause dissatisfaction when missing, but add no extra delight when present."}, {"id": "medium-3", "set": "Medium", "num": 3, "q": "Which of these is NOT one of the eight Lean wastes?", "options": [{"letter": "A", "text": "Over-processing"}, {"letter": "B", "text": "Motion"}, {"letter": "C", "text": "Variation"}, {"letter": "D", "text": "Inventory"}], "answer": "C", "explanation": "The eight wastes (DOWNTIME) are Defects, Overproduction, Waiting, Non-utilized talent, Transportation, Inventory, Motion and Extra-processing. Variation is Six Sigma’s target, not a Lean waste.", "hint": "Use the DOWNTIME acronym and find the item that is not a waste."}, {"id": "medium-4", "set": "Medium", "num": 4, "q": "Which project charter element defines what is in and out of the project?", "options": [{"letter": "A", "text": "Business case"}, {"letter": "B", "text": "Problem statement"}, {"letter": "C", "text": "Scope"}, {"letter": "D", "text": "Goal statement"}], "answer": "C", "explanation": "Scope sets the project’s boundaries: what is in and what is out.", "hint": "Scope defines what is in and what is out of the project."}, {"id": "medium-5", "set": "Medium", "num": 5, "q": "Which tool turns broad Voice of the Customer statements into specific, measurable requirements?", "options": [{"letter": "A", "text": "CTQ tree"}, {"letter": "B", "text": "Fishbone diagram"}, {"letter": "C", "text": "Pareto chart"}, {"letter": "D", "text": "Control chart"}], "answer": "A", "explanation": "A CTQ tree breaks a broad need into drivers and then into measurable requirements with specs.", "hint": "Start from the broad need and break it into drivers and measurable requirements."}, {"id": "medium-6", "set": "Medium", "num": 6, "q": "What is a SIPOC diagram mainly used for?", "options": [{"letter": "A", "text": "Identifying root causes"}, {"letter": "B", "text": "Defining the high-level process and its boundaries"}, {"letter": "C", "text": "Calculating process capability"}, {"letter": "D", "text": "Monitoring process stability"}], "answer": "B", "explanation": "SIPOC (Suppliers, Inputs, Process, Outputs, Customers) frames the process at a high level, usually in 4–7 steps.", "hint": "SIPOC is a high-level tool for setting process boundaries."}, {"id": "medium-7", "set": "Medium", "num": 7, "q": "In a Lean pull system, production is triggered by:", "options": [{"letter": "A", "text": "The sales forecast"}, {"letter": "B", "text": "Maximizing machine utilization"}, {"letter": "C", "text": "Actual consumption by the downstream customer"}, {"letter": "D", "text": "Economic batch sizes"}], "answer": "C", "explanation": "In a pull system, the downstream customer’s actual use triggers production, which keeps WIP low.", "hint": "In a pull system, downstream demand triggers production."}, {"id": "medium-8", "set": "Medium", "num": 8, "q": "A process has three steps with first-pass yields of 95%, 90% and 98%. What is the rolled throughput yield?", "options": [{"letter": "A", "text": "94.3%"}, {"letter": "B", "text": "83.8%"}, {"letter": "C", "text": "90.0%"}, {"letter": "D", "text": "88.0%"}], "answer": "B", "explanation": "RTY multiplies the step yields: 0.95 × 0.90 × 0.98 = 0.838, or 83.8%.", "hint": "Rolled throughput yield = multiply the yields: 0.95 x 0.90 x 0.98."}, {"id": "medium-9", "set": "Medium", "num": 9, "q": "Which role usually selects projects, owns the business result and removes organizational barriers?", "options": [{"letter": "A", "text": "Champion (sponsor)"}, {"letter": "B", "text": "Green Belt"}, {"letter": "C", "text": "Black Belt"}, {"letter": "D", "text": "Process operator"}], "answer": "A", "explanation": "The Champion sponsors the project, owns the business result and clears roadblocks. The Black Belt leads the work.", "hint": "Think about the senior role that sponsors the project and clears roadblocks."}, {"id": "medium-10", "set": "Medium", "num": 10, "q": "Under the Cost of Poor Quality model, the cost of customer warranty claims is classed as:", "options": [{"letter": "A", "text": "Prevention cost"}, {"letter": "B", "text": "Appraisal cost"}, {"letter": "C", "text": "Internal failure cost"}, {"letter": "D", "text": "External failure cost"}], "answer": "D", "explanation": "Failures found after the product reaches the customer (warranty, returns, complaints) are external failure costs.", "hint": "Failures that reach the customer are external failure costs."}, {"id": "medium-11", "set": "Medium", "num": 11, "q": "“Number of errors per invoice” is what type of data?", "options": [{"letter": "A", "text": "Discrete (count)"}, {"letter": "B", "text": "Continuous"}, {"letter": "C", "text": "Ordinal"}, {"letter": "D", "text": "Nominal"}], "answer": "A", "explanation": "Counts of errors are discrete. They can only be whole numbers.", "hint": "Counting whole errors gives discrete data."}, {"id": "medium-12", "set": "Medium", "num": 12, "q": "Which measure of central tendency is least affected by extreme outliers?", "options": [{"letter": "A", "text": "Mean"}, {"letter": "B", "text": "Median"}, {"letter": "C", "text": "Range"}, {"letter": "D", "text": "Standard deviation"}], "answer": "B", "explanation": "The median is the middle value, so extreme values barely move it. The mean gets pulled toward outliers.", "hint": "The median is the middle value, so extreme values barely move it."}, {"id": "medium-13", "set": "Medium", "num": 13, "q": "In a normal distribution, about what percentage of values fall within ±2 standard deviations of the mean?", "options": [{"letter": "A", "text": "68.27%"}, {"letter": "B", "text": "99.73%"}, {"letter": "C", "text": "95.45%"}, {"letter": "D", "text": "90.00%"}], "answer": "C", "explanation": "The empirical rule: ±1σ ≈ 68.27%, ±2σ ≈ 95.45%, ±3σ ≈ 99.73%.", "hint": "Empirical rule: about 68% within 1 sigma, 95% within 2 sigma, 99.7% within 3 sigma."}, {"id": "medium-14", "set": "Medium", "num": 14, "q": "Under common AIAG guidelines, which Gage R&R result (% of study variation) means the measurement system is acceptable without qualification?", "options": [{"letter": "A", "text": "Under 10%"}, {"letter": "B", "text": "10% to 30%"}, {"letter": "C", "text": "30% to 50%"}, {"letter": "D", "text": "Over 50%"}], "answer": "A", "explanation": "Under 10% is acceptable, 10–30% may be acceptable depending on use and cost, and over 30% is unacceptable.", "hint": "Under AIAG guidance, under 10% is acceptable."}, {"id": "medium-15", "set": "Medium", "num": 15, "q": "Repeatability in a Gage R&R study is variation that comes from:", "options": [{"letter": "A", "text": "Different appraisers measuring the same parts"}, {"letter": "B", "text": "One appraiser measuring the same part several times with the same gage"}, {"letter": "C", "text": "Measuring across the gage’s full operating range"}, {"letter": "D", "text": "Changes in the gage over months of use"}], "answer": "B", "explanation": "Repeatability (equipment variation) is one person measuring the same part repeatedly. A describes reproducibility.", "hint": "Repeatability is one appraiser measuring the same part repeatedly with the same gage."}, {"id": "medium-16", "set": "Medium", "num": 16, "q": "In measurement system analysis, “bias” is:", "options": [{"letter": "A", "text": "Change in accuracy over time"}, {"letter": "B", "text": "Change in accuracy across the operating range"}, {"letter": "C", "text": "Variation between appraisers"}, {"letter": "D", "text": "The difference between the observed average and the reference value"}], "answer": "D", "explanation": "Bias is the gap between the observed average and the true reference value. A is stability and B is linearity.", "hint": "Bias compares the observed average with the true reference value."}, {"id": "medium-17", "set": "Medium", "num": 17, "q": "A process has USL = 110, LSL = 90 and a within-subgroup standard deviation of 2.5. What is Cp?", "options": [{"letter": "A", "text": "1.00"}, {"letter": "B", "text": "1.33"}, {"letter": "C", "text": "1.67"}, {"letter": "D", "text": "2.00"}], "answer": "B", "explanation": "Cp = (USL − LSL) ÷ 6σ = (110 − 90) ÷ (6 × 2.5) = 20 ÷ 15 = 1.33.", "hint": "Cp = (USL - LSL) / (6 x sigma)."}, {"id": "medium-18", "set": "Medium", "num": 18, "q": "The same process (Q17) has a mean of 104. What is Cpk?", "options": [{"letter": "A", "text": "0.80"}, {"letter": "B", "text": "1.33"}, {"letter": "C", "text": "1.87"}, {"letter": "D", "text": "0.53"}], "answer": "A", "explanation": "Cpk = min[(USL − μ) ÷ 3σ, (μ − LSL) ÷ 3σ] = min[6 ÷ 7.5, 14 ÷ 7.5] = min[0.80, 1.87] = 0.80.", "hint": "Cpk = smaller of the two distances to the limits, divided by 3 x sigma."}, {"id": "medium-19", "set": "Medium", "num": 19, "q": "Ppk differs from Cpk because Ppk uses:", "options": [{"letter": "A", "text": "The target value instead of the mean"}, {"letter": "B", "text": "Within-subgroup standard deviation"}, {"letter": "C", "text": "Overall (long-term) standard deviation"}, {"letter": "D", "text": "The specification midpoint"}], "answer": "C", "explanation": "Pp and Ppk use the overall (long-term) standard deviation. Cp and Cpk use the within-subgroup (short-term) one.", "hint": "Ppk uses the overall, long-term standard deviation."}, {"id": "medium-20", "set": "Medium", "num": 20, "q": "Inspecting 500 units, each with 4 defect opportunities, finds 50 defects. What is the DPMO?", "options": [{"letter": "A", "text": "100,000"}, {"letter": "B", "text": "12,500"}, {"letter": "C", "text": "50,000"}, {"letter": "D", "text": "25,000"}], "answer": "D", "explanation": "DPMO = defects ÷ (units × opportunities) × 1,000,000 = 50 ÷ 2,000 × 1,000,000 = 25,000.", "hint": "DPMO = defects / (units x opportunities) x 1,000,000."}, {"id": "medium-21", "set": "Medium", "num": 21, "q": "Which method splits a population into subgroups and then samples randomly within each subgroup?", "options": [{"letter": "A", "text": "Cluster sampling"}, {"letter": "B", "text": "Systematic sampling"}, {"letter": "C", "text": "Stratified sampling"}, {"letter": "D", "text": "Convenience sampling"}], "answer": "C", "explanation": "Stratified sampling makes sure every subgroup (stratum) is represented.", "hint": "Stratified sampling takes random samples from each group."}, {"id": "medium-22", "set": "Medium", "num": 22, "q": "A value stream has 30 minutes of value-added time and 10 hours of total lead time. What is its process cycle efficiency?", "options": [{"letter": "A", "text": "5%"}, {"letter": "B", "text": "30%"}, {"letter": "C", "text": "50%"}, {"letter": "D", "text": "0.5%"}], "answer": "A", "explanation": "PCE = value-added time ÷ total lead time = 30 min ÷ 600 min = 5%.", "hint": "PCE = value-added time / total lead time, with units converted first."}, {"id": "medium-23", "set": "Medium", "num": 23, "q": "The Central Limit Theorem says that as sample size grows:", "options": [{"letter": "A", "text": "The population becomes normally distributed"}, {"letter": "B", "text": "The distribution of sample means approaches normal, whatever the population’s shape"}, {"letter": "C", "text": "The standard deviation of the population shrinks"}, {"letter": "D", "text": "Outliers are removed automatically"}], "answer": "B", "explanation": "With a large enough n (often 30 or more), sample means are roughly normal whatever the population’s shape. That’s why X̄ charts and t-tests work well.", "hint": "Central Limit Theorem: sample means become normal as n grows."}, {"id": "medium-24", "set": "Medium", "num": 24, "q": "A Kappa statistic is used to assess:", "options": [{"letter": "A", "text": "Capability for attribute data"}, {"letter": "B", "text": "Continuous gage R&R"}, {"letter": "C", "text": "Attribute measurement systems (appraiser agreement)"}, {"letter": "D", "text": "Regression model fit"}], "answer": "C", "explanation": "Kappa measures how well appraisers agree on attribute (pass/fail or category) ratings, beyond chance.", "hint": "Kappa measures agreement between raters on attribute data."}, {"id": "medium-25", "set": "Medium", "num": 25, "q": "A Type I (alpha) error is:", "options": [{"letter": "A", "text": "Failing to reject a false null hypothesis"}, {"letter": "B", "text": "The power of the test"}, {"letter": "C", "text": "Rejecting a null hypothesis that is true"}, {"letter": "D", "text": "Accepting the alternative hypothesis when it is true"}], "answer": "C", "explanation": "A Type I error (α) is a false alarm: rejecting a true H₀. A describes a Type II error (β).", "hint": "Type I error = false alarm = alpha."}, {"id": "medium-26", "set": "Medium", "num": 26, "q": "A hypothesis test gives p = 0.03 with α = 0.05. The correct conclusion is:", "options": [{"letter": "A", "text": "Reject the null hypothesis"}, {"letter": "B", "text": "Fail to reject the null hypothesis"}, {"letter": "C", "text": "Prove the null hypothesis is true"}, {"letter": "D", "text": "The test is inconclusive; increase α"}], "answer": "A", "explanation": "p = 0.03 is below α = 0.05, so you reject H₀. The result is statistically significant.", "hint": "If p is less than alpha, reject H0."}, {"id": "medium-27", "set": "Medium", "num": 27, "q": "Which test compares the means of three or more groups with normally distributed data?", "options": [{"letter": "A", "text": "2-sample t-test"}, {"letter": "B", "text": "One-way ANOVA"}, {"letter": "C", "text": "Chi-square test"}, {"letter": "D", "text": "Paired t-test"}], "answer": "B", "explanation": "One-way ANOVA compares three or more means at once without inflating the Type I error rate.", "hint": "One-way ANOVA compares three or more means."}, {"id": "medium-28", "set": "Medium", "num": 28, "q": "The same 15 operators are timed before and after training. Which test fits best?", "options": [{"letter": "A", "text": "2-sample t-test"}, {"letter": "B", "text": "1-sample t-test"}, {"letter": "C", "text": "Paired t-test"}, {"letter": "D", "text": "F-test"}], "answer": "C", "explanation": "The same people are measured twice, so the data is paired. Analyze the differences.", "hint": "Measuring the same subjects twice is a paired design."}, {"id": "medium-29", "set": "Medium", "num": 29, "q": "Which test compares the variances of two normally distributed populations?", "options": [{"letter": "A", "text": "F-test"}, {"letter": "B", "text": "Mann-Whitney test"}, {"letter": "C", "text": "Chi-square goodness-of-fit"}, {"letter": "D", "text": "Kruskal-Wallis test"}], "answer": "A", "explanation": "The F-test compares two variances (F = s₁² ÷ s₂²) when the data is normal.", "hint": "The F-test compares two variances."}, {"id": "medium-30", "set": "Medium", "num": 30, "q": "Which test checks whether two categorical (attribute) variables are related?", "options": [{"letter": "A", "text": "Pearson correlation"}, {"letter": "B", "text": "Chi-square test of independence"}, {"letter": "C", "text": "One-way ANOVA"}, {"letter": "D", "text": "2-sample t-test"}], "answer": "B", "explanation": "The chi-square test of independence checks whether two categorical variables are related.", "hint": "Categorical variables with independence: chi-square test."}, {"id": "medium-31", "set": "Medium", "num": 31, "q": "Which is the non-parametric alternative to one-way ANOVA?", "options": [{"letter": "A", "text": "Mann-Whitney test"}, {"letter": "B", "text": "1-sample sign test"}, {"letter": "C", "text": "Levene’s test"}, {"letter": "D", "text": "Kruskal-Wallis test"}], "answer": "D", "explanation": "Kruskal-Wallis compares three or more groups without assuming normality. Mann-Whitney handles only two groups.", "hint": "Kruskal-Wallis is the rank-based version of one-way ANOVA."}, {"id": "medium-32", "set": "Medium", "num": 32, "q": "An Anderson-Darling normality test gives p = 0.01 (α = 0.05). What does this mean?", "options": [{"letter": "A", "text": "The data is normal"}, {"letter": "B", "text": "The sample is too small to judge"}, {"letter": "C", "text": "The data is significantly non-normal"}, {"letter": "D", "text": "The variances are equal"}], "answer": "C", "explanation": "The Anderson-Darling H₀ is “the data is normal.” With p < 0.05 you reject it, so the data is non-normal.", "hint": "Anderson-Darling H0 = data is normal. p below alpha means non-normal."}, {"id": "medium-33", "set": "Medium", "num": 33, "q": "A correlation coefficient of r = −0.92 indicates:", "options": [{"letter": "A", "text": "A strong negative linear relationship"}, {"letter": "B", "text": "A weak negative relationship"}, {"letter": "C", "text": "That X causes Y to decrease"}, {"letter": "D", "text": "No relationship"}], "answer": "A", "explanation": "An r close to −1 means a strong negative linear relationship. It still doesn’t prove causation.", "hint": "A correlation close to -1 is a strong negative linear relationship."}, {"id": "medium-34", "set": "Medium", "num": 34, "q": "The power of a hypothesis test equals:", "options": [{"letter": "A", "text": "α"}, {"letter": "B", "text": "1 − α"}, {"letter": "C", "text": "β"}, {"letter": "D", "text": "1 − β"}], "answer": "D", "explanation": "Power = 1 − β: the probability of correctly detecting a real effect.", "hint": "Power = 1 - beta."}, {"id": "medium-35", "set": "Medium", "num": 35, "q": "Multi-vari analysis groups variation into which three families?", "options": [{"letter": "A", "text": "Positional, cyclical, temporal"}, {"letter": "B", "text": "Common, special, random"}, {"letter": "C", "text": "Within, between, total"}, {"letter": "D", "text": "Chronic, sporadic, acute"}], "answer": "A", "explanation": "Multi-vari analysis splits variation into positional (within a part), cyclical (part to part) and temporal (over time).", "hint": "Multi-vari splits variation into positional, cyclical and temporal families."}, {"id": "medium-36", "set": "Medium", "num": 36, "q": "If α stays the same and the sample size increases, the test’s power:", "options": [{"letter": "A", "text": "Decreases"}, {"letter": "B", "text": "Stays the same"}, {"letter": "C", "text": "Increases"}, {"letter": "D", "text": "Becomes equal to α"}], "answer": "C", "explanation": "A larger n shrinks the standard error, so real differences are easier to detect.", "hint": "A larger n shrinks the standard error, which increases power."}, {"id": "medium-37", "set": "Medium", "num": 37, "q": "An FMEA failure mode has Severity 8, Occurrence 5 and Detection 4. What is its Risk Priority Number?", "options": [{"letter": "A", "text": "17"}, {"letter": "B", "text": "160"}, {"letter": "C", "text": "40"}, {"letter": "D", "text": "320"}], "answer": "B", "explanation": "RPN = Severity × Occurrence × Detection = 8 × 5 × 4 = 160.", "hint": "RPN = Severity x Occurrence x Detection."}, {"id": "medium-38", "set": "Medium", "num": 38, "q": "Which is NOT one of the traditional 6M categories on a fishbone diagram?", "options": [{"letter": "A", "text": "Method"}, {"letter": "B", "text": "Measurement"}, {"letter": "C", "text": "Management"}, {"letter": "D", "text": "Material"}], "answer": "C", "explanation": "The 6Ms are Man (people), Machine, Method, Material, Measurement and Mother Nature (environment).", "hint": "The 6Ms include Man, Machine, Method, Material, Measurement and Mother Nature."}, {"id": "medium-39", "set": "Medium", "num": 39, "q": "A simple linear regression has R² = 0.81. This means:", "options": [{"letter": "A", "text": "The correlation coefficient is 0.81"}, {"letter": "B", "text": "81% of the variation in Y is explained by X"}, {"letter": "C", "text": "The slope of the line is 0.81"}, {"letter": "D", "text": "19% of the variation in Y is explained by X"}], "answer": "B", "explanation": "R² is the share of Y’s variation explained by the model. Here r = √0.81 = 0.9.", "hint": "R-squared is the share of variation in Y explained by the model."}, {"id": "medium-40", "set": "Medium", "num": 40, "q": "The regression equation is Y = 12 + 3.5X. What is the predicted Y when X = 4?", "options": [{"letter": "A", "text": "26"}, {"letter": "B", "text": "15.5"}, {"letter": "C", "text": "50"}, {"letter": "D", "text": "19"}], "answer": "A", "explanation": "Y = 12 + 3.5 × 4 = 12 + 14 = 26.", "hint": "Plug X = 4 into the equation and calculate."}, {"id": "medium-41", "set": "Medium", "num": 41, "q": "Which residual pattern points to a violated regression assumption?", "options": [{"letter": "A", "text": "Random scatter around zero"}, {"letter": "B", "text": "A roughly normal histogram of residuals"}, {"letter": "C", "text": "A funnel shape, with spread growing as fitted values rise"}, {"letter": "D", "text": "Residuals averaging close to zero"}], "answer": "C", "explanation": "A funnel shape means non-constant variance (heteroscedasticity), which breaks a regression assumption.", "hint": "A funnel-shaped residual plot means spread changes with fitted values."}, {"id": "medium-42", "set": "Medium", "num": 42, "q": "Which statistic is used to detect multicollinearity in multiple regression?", "options": [{"letter": "A", "text": "Cook’s distance"}, {"letter": "B", "text": "Variance Inflation Factor (VIF)"}, {"letter": "C", "text": "Adjusted R²"}, {"letter": "D", "text": "Durbin-Watson statistic"}], "answer": "B", "explanation": "A VIF above about 5 (or 10, by some guidelines) signals that predictors are highly correlated with each other.", "hint": "VIF detects multicollinearity among predictors."}, {"id": "medium-43", "set": "Medium", "num": 43, "q": "How many runs does a full factorial design with 4 factors at 2 levels need (without replicates)?", "options": [{"letter": "A", "text": "8"}, {"letter": "B", "text": "32"}, {"letter": "C", "text": "4"}, {"letter": "D", "text": "16"}], "answer": "D", "explanation": "Runs = 2^k = 2⁴ = 16.", "hint": "Full factorial runs = 2^k."}, {"id": "medium-44", "set": "Medium", "num": 44, "q": "How many runs does a 2^(5−1) fractional factorial design need?", "options": [{"letter": "A", "text": "32"}, {"letter": "B", "text": "16"}, {"letter": "C", "text": "10"}, {"letter": "D", "text": "8"}], "answer": "B", "explanation": "2^(5−1) = 2⁴ = 16 runs, half of the 32-run full factorial.", "hint": "Fractional factorial runs = 2^(k - p)."}, {"id": "medium-45", "set": "Medium", "num": 45, "q": "In a Resolution III design:", "options": [{"letter": "A", "text": "Nothing is confounded"}, {"letter": "B", "text": "Two-factor interactions are confounded with each other"}, {"letter": "C", "text": "Main effects are confounded with two-factor interactions"}, {"letter": "D", "text": "Main effects are confounded only with three-factor interactions"}], "answer": "C", "explanation": "In Resolution III, main effects are aliased with two-factor interactions, so it is used for screening only.", "hint": "In Resolution III, main effects are aliased with two-factor interactions."}, {"id": "medium-46", "set": "Medium", "num": 46, "q": "Why are DOE runs randomized?", "options": [{"letter": "A", "text": "To protect against uncontrolled nuisance variables, such as time-related drift"}, {"letter": "B", "text": "To reduce the number of runs"}, {"letter": "C", "text": "To increase the design’s resolution"}, {"letter": "D", "text": "To remove interactions between factors"}], "answer": "A", "explanation": "Randomization spreads the effect of uncontrolled factors (drift, warm-up, operator fatigue) evenly across runs.", "hint": "Randomization protects against lurking, uncontrolled variables."}, {"id": "medium-47", "set": "Medium", "num": 47, "q": "On an interaction plot, a strong interaction between two factors shows as:", "options": [{"letter": "A", "text": "Parallel lines"}, {"letter": "B", "text": "Non-parallel (crossing or diverging) lines"}, {"letter": "C", "text": "Horizontal lines"}, {"letter": "D", "text": "Vertical lines"}], "answer": "B", "explanation": "Non-parallel lines mean one factor’s effect depends on the other’s level. That is an interaction.", "hint": "Parallel lines on an interaction plot mean no interaction."}, {"id": "medium-48", "set": "Medium", "num": 48, "q": "Factor A’s average response is 60 at its high level and 48 at its low level. What is the main effect of A?", "options": [{"letter": "A", "text": "54"}, {"letter": "B", "text": "6"}, {"letter": "C", "text": "12"}, {"letter": "D", "text": "108"}], "answer": "C", "explanation": "Main effect = average at high level − average at low level = 60 − 48 = 12.", "hint": "Main effect = average at high level minus average at low level."}, {"id": "medium-49", "set": "Medium", "num": 49, "q": "Adding center points to a 2-level factorial design lets you detect:", "options": [{"letter": "A", "text": "Curvature"}, {"letter": "B", "text": "Two-factor interactions"}, {"letter": "C", "text": "Block effects"}, {"letter": "D", "text": "Aliasing"}], "answer": "A", "explanation": "If the center-point average differs from the corner-point average, the response is curved.", "hint": "Center points detect curvature."}, {"id": "medium-50", "set": "Medium", "num": 50, "q": "SMED (Single-Minute Exchange of Die) mainly aims to reduce:", "options": [{"letter": "A", "text": "Inventory"}, {"letter": "B", "text": "Defects"}, {"letter": "C", "text": "Operator motion"}, {"letter": "D", "text": "Changeover (setup) time"}], "answer": "D", "explanation": "SMED cuts changeover time, mainly by converting internal setup steps into external ones.", "hint": "SMED = Single-Minute Exchange of Die, which cuts changeover time."}, {"id": "medium-51", "set": "Medium", "num": 51, "q": "Which control chart fits continuous data collected in subgroups of 5?", "options": [{"letter": "A", "text": "p chart"}, {"letter": "B", "text": "I-MR chart"}, {"letter": "C", "text": "X̄-R chart"}, {"letter": "D", "text": "c chart"}], "answer": "C", "explanation": "X̄-R charts are for continuous data in small subgroups (about 2–9). X̄-S charts are for larger subgroups.", "hint": "Subgroups of 2 to 9 with continuous data: X-bar and R."}, {"id": "medium-52", "set": "Medium", "num": 52, "q": "Which chart tracks the proportion of defective units when the sample size varies?", "options": [{"letter": "A", "text": "np chart"}, {"letter": "B", "text": "p chart"}, {"letter": "C", "text": "c chart"}, {"letter": "D", "text": "u chart"}], "answer": "B", "explanation": "A p chart plots the proportion defective and handles a varying sample size. An np chart needs a constant n.", "hint": "A proportion with varying sample size: p chart."}, {"id": "medium-53", "set": "Medium", "num": 53, "q": "Which chart tracks defects per unit when the inspection area or unit size varies?", "options": [{"letter": "A", "text": "c chart"}, {"letter": "B", "text": "np chart"}, {"letter": "C", "text": "X̄-S chart"}, {"letter": "D", "text": "u chart"}], "answer": "D", "explanation": "A u chart plots defects per unit when the area of opportunity varies. A c chart needs a constant area.", "hint": "Defects per unit with varying area: u chart."}, {"id": "medium-54", "set": "Medium", "num": 54, "q": "Which chart fits continuous data collected as one measurement at a time?", "options": [{"letter": "A", "text": "I-MR chart"}, {"letter": "B", "text": "X̄-R chart"}, {"letter": "C", "text": "p chart"}, {"letter": "D", "text": "np chart"}], "answer": "A", "explanation": "I-MR charts plot individual readings and the moving range between them.", "hint": "One measurement at a time: I-MR chart."}, {"id": "medium-55", "set": "Medium", "num": 55, "q": "Which of these signals a special cause on a control chart?", "options": [{"letter": "A", "text": "Points varying randomly within ±1σ of the centerline"}, {"letter": "B", "text": "One point beyond a 3σ control limit"}, {"letter": "C", "text": "Points roughly evenly spread above and below the centerline"}, {"letter": "D", "text": "A process with no points outside the control limits"}], "answer": "B", "explanation": "A point beyond the 3σ limit is very unlikely from common causes alone, so look for a special cause.", "hint": "A point beyond 3 sigma is a special cause signal."}, {"id": "medium-56", "set": "Medium", "num": 56, "q": "How do control limits differ from specification limits?", "options": [{"letter": "A", "text": "They are the same thing"}, {"letter": "B", "text": "Specification limits are calculated from process data"}, {"letter": "C", "text": "Control limits come from process data; specification limits come from the customer"}, {"letter": "D", "text": "Control limits are always wider than specification limits"}], "answer": "C", "explanation": "Control limits are the voice of the process. Specification limits are the voice of the customer.", "hint": "Control limits come from the process; specification limits come from the customer."}, {"id": "medium-57", "set": "Medium", "num": 57, "q": "Poka-yoke means:", "options": [{"letter": "A", "text": "Mistake-proofing"}, {"letter": "B", "text": "Continuous improvement"}, {"letter": "C", "text": "Visual management"}, {"letter": "D", "text": "Workplace organization"}], "answer": "A", "explanation": "Poka-yoke (mistake-proofing) designs processes so errors can’t happen or are caught right away.", "hint": "Poka-yoke means mistake-proofing."}, {"id": "medium-58", "set": "Medium", "num": 58, "q": "What is the fourth step of 5S?", "options": [{"letter": "A", "text": "Shine"}, {"letter": "B", "text": "Sustain"}, {"letter": "C", "text": "Set in order"}, {"letter": "D", "text": "Standardize"}], "answer": "D", "explanation": "The 5S order is Sort, Set in order, Shine, Standardize, Sustain.", "hint": "5S order: Sort, Set in order, Shine, Standardize, Sustain."}, {"id": "medium-59", "set": "Medium", "num": 59, "q": "Which part of a control plan says what to do when the process goes out of control?", "options": [{"letter": "A", "text": "Project charter"}, {"letter": "B", "text": "Reaction plan"}, {"letter": "C", "text": "SIPOC"}, {"letter": "D", "text": "Process map"}], "answer": "B", "explanation": "The reaction plan tells operators exactly what to do when a process goes out of control.", "hint": "The reaction plan says what to do when the process goes out of control."}, {"id": "medium-60", "set": "Medium", "num": 60, "q": "A machine has 90% availability, 95% performance and 99% quality. What is its Overall Equipment Effectiveness (OEE)?", "options": [{"letter": "A", "text": "84.6%"}, {"letter": "B", "text": "94.7%"}, {"letter": "C", "text": "90.0%"}, {"letter": "D", "text": "85.5%"}], "answer": "A", "explanation": "OEE = Availability × Performance × Quality = 0.90 × 0.95 × 0.99 = 0.846, or 84.6%.", "hint": "OEE = Availability x Performance x Quality."}], "difficult": [{"id": "difficult-1", "set": "Difficult", "num": 1, "q": "A shift has 450 minutes of available time and customer demand is 900 units per shift. What is the takt time?", "options": [{"letter": "A", "text": "2 seconds"}, {"letter": "B", "text": "30 seconds"}, {"letter": "C", "text": "60 seconds"}, {"letter": "D", "text": "0.5 seconds"}], "answer": "B", "explanation": "Takt = available time ÷ demand = (450 × 60 s) ÷ 900 = 27,000 ÷ 900 = 30 seconds per unit.", "hint": "Takt = available time / demand, with minutes converted to seconds."}, {"id": "difficult-2", "set": "Difficult", "num": 2, "q": "A process holds 300 units of WIP and completes 60 units per day. Using Little’s Law, what is the average lead time?", "options": [{"letter": "A", "text": "5 days"}, {"letter": "B", "text": "0.2 days"}, {"letter": "C", "text": "360 days"}, {"letter": "D", "text": "240 days"}], "answer": "A", "explanation": "Little’s Law: lead time = WIP ÷ throughput = 300 ÷ 60 = 5 days.", "hint": "Little's Law: lead time = WIP / throughput."}, {"id": "difficult-3", "set": "Difficult", "num": 3, "q": "A process averages 0.25 defects per unit (DPU). Assuming defects follow a Poisson distribution, what is the approximate first-pass yield?", "options": [{"letter": "A", "text": "75.0%"}, {"letter": "B", "text": "80.0%"}, {"letter": "C", "text": "77.9%"}, {"letter": "D", "text": "97.5%"}], "answer": "C", "explanation": "With Poisson defects, FPY = e^(−DPU) = e^(−0.25) ≈ 0.779, or 77.9%. The 75% option is the common trap (1 − DPU).", "hint": "With Poisson defects, FPY = e^(-DPU)."}, {"id": "difficult-4", "set": "Difficult", "num": 4, "q": "A process runs at 6,210 DPMO. Allowing for the 1.5σ shift, what is its sigma level?", "options": [{"letter": "A", "text": "4.0"}, {"letter": "B", "text": "3.0"}, {"letter": "C", "text": "4.5"}, {"letter": "D", "text": "3.5"}], "answer": "A", "explanation": "6,210 DPMO is the standard 4σ value with the 1.5σ shift (2.5σ long-term).", "hint": "Find the sigma level for 6,210 DPMO in the 1.5 sigma shift table."}, {"id": "difficult-5", "set": "Difficult", "num": 5, "q": "Over time, as customers get used to them, Kano “delighter” features tend to move toward:", "options": [{"letter": "A", "text": "Reverse attributes"}, {"letter": "B", "text": "Indifferent attributes"}, {"letter": "C", "text": "Staying delighters permanently"}, {"letter": "D", "text": "Must-be (basic) requirements"}], "answer": "D", "explanation": "Expectations rise over time: delighters become performance features, and then must-be features.", "hint": "Delighters become expected over time."}, {"id": "difficult-6", "set": "Difficult", "num": 6, "q": "The “hidden factory” refers to:", "options": [{"letter": "A", "text": "Rework and repair that final yield figures don’t show"}, {"letter": "B", "text": "Outsourced production"}, {"letter": "C", "text": "Night-shift operations"}, {"letter": "D", "text": "Fully automated lines"}], "answer": "A", "explanation": "Rework loops are hidden when only final yield is tracked. Rolled throughput yield exposes them.", "hint": "Hidden factory = rework that final yield does not show."}, {"id": "difficult-7", "set": "Difficult", "num": 7, "q": "In a House of Quality (QFD), the triangular “roof” shows:", "options": [{"letter": "A", "text": "Customer importance ratings"}, {"letter": "B", "text": "Competitive benchmarking"}, {"letter": "C", "text": "Correlations between technical (design) requirements"}, {"letter": "D", "text": "Target values"}], "answer": "C", "explanation": "The roof is a correlation matrix showing how the technical requirements (the “hows”) support or conflict with each other.", "hint": "The roof is the correlation matrix of the technical requirements."}, {"id": "difficult-8", "set": "Difficult", "num": 8, "q": "Under the Cost of Poor Quality model, the cost of training staff to prevent defects is:", "options": [{"letter": "A", "text": "Appraisal cost"}, {"letter": "B", "text": "Prevention cost"}, {"letter": "C", "text": "Internal failure cost"}, {"letter": "D", "text": "External failure cost"}], "answer": "B", "explanation": "Training, mistake-proofing and planning that stop defects from happening are prevention costs.", "hint": "Training to prevent defects is a prevention cost."}, {"id": "difficult-9", "set": "Difficult", "num": 9, "q": "A Gage R&R shows the measurement system is 9% of total variance (% contribution). What is its % study variation?", "options": [{"letter": "A", "text": "9%"}, {"letter": "B", "text": "3%"}, {"letter": "C", "text": "30%"}, {"letter": "D", "text": "81%"}], "answer": "C", "explanation": "% study variation is based on standard deviation, and % contribution on variance. So %SV = √0.09 = 0.30, or 30%.", "hint": "%SV = square root of %contribution."}, {"id": "difficult-10", "set": "Difficult", "num": 10, "q": "For an adequate measurement system, the number of distinct categories (ndc) should be at least:", "options": [{"letter": "A", "text": "2"}, {"letter": "B", "text": "5"}, {"letter": "C", "text": "10"}, {"letter": "D", "text": "30"}], "answer": "B", "explanation": "AIAG guidance says ndc should be 5 or more for the gage to tell parts apart properly.", "hint": "ndc of 5 or more is the AIAG guideline."}, {"id": "difficult-11", "set": "Difficult", "num": 11, "q": "You want to estimate a process mean within ±2 units at 95% confidence. The standard deviation is 10. What minimum sample size do you need?", "options": [{"letter": "A", "text": "49"}, {"letter": "B", "text": "96"}, {"letter": "C", "text": "97"}, {"letter": "D", "text": "25"}], "answer": "C", "explanation": "n = (Zσ ÷ E)² = (1.96 × 10 ÷ 2)² = 9.8² = 96.04. Always round up sample sizes, so 97.", "hint": "n = (z x sigma / E)^2, then round up."}, {"id": "difficult-12", "set": "Difficult", "num": 12, "q": "A normal process has a mean of 50, a standard deviation of 4 and a USL of 58. About what percentage of output exceeds the USL?", "options": [{"letter": "A", "text": "2.28%"}, {"letter": "B", "text": "4.55%"}, {"letter": "C", "text": "15.87%"}, {"letter": "D", "text": "0.13%"}], "answer": "A", "explanation": "Z = (58 − 50) ÷ 4 = 2.0. The area beyond Z = 2 is about 2.28%.", "hint": "Z = (USL - mean) / sigma, then find the tail area."}, {"id": "difficult-13", "set": "Difficult", "num": 13, "q": "A process has Cpk = 1.0 but Ppk = 0.6. The most likely explanation is:", "options": [{"letter": "A", "text": "The process is highly capable"}, {"letter": "B", "text": "The mean is shifting or drifting between subgroups over time"}, {"letter": "C", "text": "The gap is caused only by measurement error"}, {"letter": "D", "text": "The specification limits are too wide"}], "answer": "B", "explanation": "Ppk uses long-term variation. A Ppk well below Cpk means the process moves between subgroups over time (shifts or drift), so it isn’t stable.", "hint": "A big gap between Cpk and Ppk means the mean is moving over time."}, {"id": "difficult-14", "set": "Difficult", "num": 14, "q": "A data set’s mean is noticeably larger than its median. The distribution is most likely:", "options": [{"letter": "A", "text": "Left (negatively) skewed"}, {"letter": "B", "text": "Symmetric"}, {"letter": "C", "text": "Right (positively) skewed"}, {"letter": "D", "text": "Bimodal"}], "answer": "C", "explanation": "A long right tail pulls the mean above the median, giving positive skew.", "hint": "If the mean is above the median, the tail is on the right."}, {"id": "difficult-15", "set": "Difficult", "num": 15, "q": "The population standard deviation is 12 and the sample size is 36. What is the standard error of the mean?", "options": [{"letter": "A", "text": "0.33"}, {"letter": "B", "text": "6"}, {"letter": "C", "text": "12"}, {"letter": "D", "text": "2"}], "answer": "D", "explanation": "SE = σ ÷ √n = 12 ÷ √36 = 12 ÷ 6 = 2.", "hint": "SE = sigma / square root of n."}, {"id": "difficult-16", "set": "Difficult", "num": 16, "q": "You count the defective units (each unit good or bad) in samples of 50. Which distribution models this count?", "options": [{"letter": "A", "text": "Poisson"}, {"letter": "B", "text": "Normal"}, {"letter": "C", "text": "Exponential"}, {"letter": "D", "text": "Binomial"}], "answer": "D", "explanation": "A fixed n where each unit is either good or bad follows the binomial distribution. Poisson models defects per unit.", "hint": "Fixed trials where each unit is good or bad: binomial."}, {"id": "difficult-17", "set": "Difficult", "num": 17, "q": "A one-way ANOVA compares 3 groups with 10 observations each. What are the between-groups and within-groups degrees of freedom?", "options": [{"letter": "A", "text": "2 and 27"}, {"letter": "B", "text": "3 and 30"}, {"letter": "C", "text": "2 and 29"}, {"letter": "D", "text": "3 and 27"}], "answer": "A", "explanation": "df between = k − 1 = 3 − 1 = 2. df within = N − k = 30 − 3 = 27.", "hint": "df between = k - 1; df within = N - k."}, {"id": "difficult-18", "set": "Difficult", "num": 18, "q": "In an ANOVA table, MS between = 40 and MS within = 8. What is the F statistic?", "options": [{"letter": "A", "text": "0.2"}, {"letter": "B", "text": "32"}, {"letter": "C", "text": "5"}, {"letter": "D", "text": "48"}], "answer": "C", "explanation": "F = MS between ÷ MS within = 40 ÷ 8 = 5.", "hint": "F = MS between / MS within."}, {"id": "difficult-19", "set": "Difficult", "num": 19, "q": "Which test checks for equal variances across 3+ groups when the data is NOT normal?", "options": [{"letter": "A", "text": "Bartlett’s test"}, {"letter": "B", "text": "Levene’s test"}, {"letter": "C", "text": "Anderson-Darling test"}, {"letter": "D", "text": "Mood’s median test"}], "answer": "B", "explanation": "Levene’s test holds up with non-normal data. Bartlett’s test assumes normality.", "hint": "Levene's test is robust to non-normal data."}, {"id": "difficult-20", "set": "Difficult", "num": 20, "q": "A chi-square test of independence uses a contingency table with 3 rows and 4 columns. How many degrees of freedom does it have?", "options": [{"letter": "A", "text": "12"}, {"letter": "B", "text": "7"}, {"letter": "C", "text": "6"}, {"letter": "D", "text": "11"}], "answer": "C", "explanation": "df = (rows − 1) × (columns − 1) = 2 × 3 = 6.", "hint": "df = (rows - 1) x (columns - 1)."}, {"id": "difficult-21", "set": "Difficult", "num": 21, "q": "In a 2-sample t-test, the equal-variance assumption fails. You should:", "options": [{"letter": "A", "text": "Use the pooled standard deviation anyway"}, {"letter": "B", "text": "Use the unpooled (Welch’s) t-test"}, {"letter": "C", "text": "Switch to a paired t-test"}, {"letter": "D", "text": "Switch to a chi-square test"}], "answer": "B", "explanation": "Welch’s t-test doesn’t pool the variances, so it stays valid when they differ.", "hint": "Unequal variances: use Welch's t-test."}, {"id": "difficult-22", "set": "Difficult", "num": 22, "q": "Which test compares the medians of two independent, non-normal groups?", "options": [{"letter": "A", "text": "Kruskal-Wallis test"}, {"letter": "B", "text": "Wilcoxon signed-rank test"}, {"letter": "C", "text": "Mann-Whitney test"}, {"letter": "D", "text": "1-sample sign test"}], "answer": "C", "explanation": "Mann-Whitney compares two independent groups. Wilcoxon signed-rank is for paired data, and Kruskal-Wallis is for three or more groups.", "hint": "Two independent non-normal groups: Mann-Whitney."}, {"id": "difficult-23", "set": "Difficult", "num": 23, "q": "You run 10 independent hypothesis tests, each at α = 0.05. What is the approximate chance of at least one Type I error?", "options": [{"letter": "A", "text": "5%"}, {"letter": "B", "text": "40%"}, {"letter": "C", "text": "50%"}, {"letter": "D", "text": "10%"}], "answer": "B", "explanation": "P(at least one false alarm) = 1 − 0.95^10 = 1 − 0.599 ≈ 0.40. That’s why you use ANOVA instead of many separate t-tests.", "hint": "P(at least one false alarm) = 1 - (1 - alpha)^number of tests."}, {"id": "difficult-24", "set": "Difficult", "num": 24, "q": "The 95% confidence interval for the difference between two means is −1.2 to 3.8. This means:", "options": [{"letter": "A", "text": "There is a significant difference"}, {"letter": "B", "text": "The test has high power"}, {"letter": "C", "text": "There is no statistically significant difference at the 95% level"}, {"letter": "D", "text": "A Type II error has certainly occurred"}], "answer": "C", "explanation": "The interval contains zero, so “no difference” is plausible and you fail to reject H₀.", "hint": "If zero lies inside the confidence interval, there is no significant difference."}, {"id": "difficult-25", "set": "Difficult", "num": 25, "q": "You add a predictor with no real relationship to Y into a multiple regression. What happens?", "options": [{"letter": "A", "text": "Both R² and adjusted R² increase"}, {"letter": "B", "text": "R² decreases"}, {"letter": "C", "text": "R² stays the same or rises, while adjusted R² can fall"}, {"letter": "D", "text": "Both R² and adjusted R² decrease"}], "answer": "C", "explanation": "R² never drops when you add a term. Adjusted R² penalizes useless terms, so it can fall.", "hint": "Adding useless predictors never lowers R-squared, but can lower adjusted R-squared."}, {"id": "difficult-26", "set": "Difficult", "num": 26, "q": "How many runs does a 2^(7−4) fractional factorial design need?", "options": [{"letter": "A", "text": "8"}, {"letter": "B", "text": "16"}, {"letter": "C", "text": "128"}, {"letter": "D", "text": "3"}], "answer": "A", "explanation": "2^(7−4) = 2³ = 8 runs: seven factors in eight runs, a saturated Resolution III design.", "hint": "2^(k - p): for 7 factors with p = 4, that is 2^3."}, {"id": "difficult-27", "set": "Difficult", "num": 27, "q": "In a Resolution IV design:", "options": [{"letter": "A", "text": "Main effects are aliased with two-factor interactions"}, {"letter": "B", "text": "Main effects are clear of two-factor interactions, but two-factor interactions are aliased with each other"}, {"letter": "C", "text": "Nothing is aliased"}, {"letter": "D", "text": "Main effects are aliased with each other"}], "answer": "B", "explanation": "In Resolution IV, main effects are clear of two-factor interactions, but two-factor interactions are aliased with each other.", "hint": "In Resolution IV, main effects are clear of two-factor interactions."}, {"id": "difficult-28", "set": "Difficult", "num": 28, "q": "A 2² design gives these responses: (A−, B−) = 20, (A+, B−) = 30, (A−, B+) = 25, (A+, B+) = 55. What is the AB interaction effect?", "options": [{"letter": "A", "text": "10"}, {"letter": "B", "text": "20"}, {"letter": "C", "text": "15"}, {"letter": "D", "text": "5"}], "answer": "A", "explanation": "AB = [(20 + 55) − (30 + 25)] ÷ 2 = (75 − 55) ÷ 2 = 10. The trap is 20, which is factor A’s main effect (42.5 − 22.5).", "hint": "AB = [(ab + (1)) - (a + b)] / 2, using the responses."}, {"id": "difficult-29", "set": "Difficult", "num": 29, "q": "Which design is commonly used in response surface methodology to model curvature?", "options": [{"letter": "A", "text": "Plackett-Burman"}, {"letter": "B", "text": "Central composite design (CCD)"}, {"letter": "C", "text": "2^k full factorial without center points"}, {"letter": "D", "text": "One-factor-at-a-time testing"}], "answer": "B", "explanation": "A CCD adds axial (star) and center points to a factorial so it can fit a quadratic model.", "hint": "A central composite design adds axial and center points."}, {"id": "difficult-30", "set": "Difficult", "num": 30, "q": "Plackett-Burman designs are mainly used for:", "options": [{"letter": "A", "text": "Optimizing curvature"}, {"letter": "B", "text": "Mixture experiments"}, {"letter": "C", "text": "Robust design"}, {"letter": "D", "text": "Screening many factors in very few runs"}], "answer": "D", "explanation": "Plackett-Burman designs are Resolution III screening designs, with run counts in multiples of 4. They quickly find the vital few factors.", "hint": "Plackett-Burman is a screening design for many factors."}, {"id": "difficult-31", "set": "Difficult", "num": 31, "q": "In a simple regression, the slope’s p-value is 0.40 (α = 0.05). This means:", "options": [{"letter": "A", "text": "X explains 40% of Y’s variation"}, {"letter": "B", "text": "X is a strong predictor of Y"}, {"letter": "C", "text": "X is not a statistically significant predictor of Y"}, {"letter": "D", "text": "R² is at least 0.60"}], "answer": "C", "explanation": "p = 0.40 is above 0.05, so there is no evidence the slope differs from zero.", "hint": "p above alpha means the slope is not significant."}, {"id": "difficult-32", "set": "Difficult", "num": 32, "q": "Blocking in a DOE is used to:", "options": [{"letter": "A", "text": "Remove the effect of a known nuisance variable, such as batch or day"}, {"letter": "B", "text": "Increase the design’s resolution"}, {"letter": "C", "text": "Add replicates"}, {"letter": "D", "text": "Detect curvature"}], "answer": "A", "explanation": "A block groups runs made under similar nuisance conditions, so that nuisance effect is separated from the factors.", "hint": "Blocks handle known nuisance variables such as batch or day."}, {"id": "difficult-33", "set": "Difficult", "num": 33, "q": "An X̄-R chart has a grand mean of 50, an average range of 4 and subgroups of 5 (A₂ = 0.577). What is the UCL for the X̄ chart?", "options": [{"letter": "A", "text": "54.00"}, {"letter": "B", "text": "52.31"}, {"letter": "C", "text": "51.15"}, {"letter": "D", "text": "58.46"}], "answer": "B", "explanation": "UCL = X̄̄ + A₂R̄ = 50 + 0.577 × 4 = 50 + 2.31 = 52.31.", "hint": "UCL = grand mean + A2 x average range."}, {"id": "difficult-34", "set": "Difficult", "num": 34, "q": "An I-MR chart has a mean of 100 and an average moving range of 3. What is the UCL for the Individuals chart?", "options": [{"letter": "A", "text": "103.00"}, {"letter": "B", "text": "109.00"}, {"letter": "C", "text": "107.98"}, {"letter": "D", "text": "106.00"}], "answer": "C", "explanation": "UCL = X̄ + 2.66 × MR̄ = 100 + 2.66 × 3 = 107.98.", "hint": "I-MR UCL = mean + 2.66 x average moving range."}, {"id": "difficult-35", "set": "Difficult", "num": 35, "q": "A long run of consecutive points (for example 8 or 9) on one side of the centerline most likely signals:", "options": [{"letter": "A", "text": "An upward trend"}, {"letter": "B", "text": "A shift in the process mean"}, {"letter": "C", "text": "Increased variation"}, {"letter": "D", "text": "Stratification"}], "answer": "B", "explanation": "A long run on one side of the centerline means the process mean has moved. A trend would be points steadily rising or falling.", "hint": "A long run on one side of the centreline means the mean has shifted."}, {"id": "difficult-36", "set": "Difficult", "num": 36, "q": "When should control limits be recalculated?", "options": [{"letter": "A", "text": "Every week"}, {"letter": "B", "text": "Whenever a point falls outside the limits"}, {"letter": "C", "text": "After a confirmed and sustained process change"}, {"letter": "D", "text": "Never"}], "answer": "C", "explanation": "Recalculate only after a verified, sustained change, such as a completed improvement. Recalculating after every signal hides real problems.", "hint": "Recalculate limits only after a verified, sustained change."}, {"id": "difficult-37", "set": "Difficult", "num": 37, "q": "Rational subgrouping means each subgroup should contain items:", "options": [{"letter": "A", "text": "Taken across different shifts"}, {"letter": "B", "text": "Collected in as large a group as possible"}, {"letter": "C", "text": "Randomly mixed from the whole day"}, {"letter": "D", "text": "Produced under nearly identical conditions, close together in time"}], "answer": "D", "explanation": "Subgroups should hold nearly identical conditions, which keeps within-subgroup variation small. Then any shift between subgroups stands out.", "hint": "Subgroups should be close in time and similar in conditions."}, {"id": "difficult-38", "set": "Difficult", "num": 38, "q": "EWMA and CUSUM charts are preferred over Shewhart charts for:", "options": [{"letter": "A", "text": "Detecting small, sustained shifts in the mean"}, {"letter": "B", "text": "Detecting large, sudden shifts"}, {"letter": "C", "text": "Attribute data only"}, {"letter": "D", "text": "Calculating capability"}], "answer": "A", "explanation": "EWMA and CUSUM build up information from past points, so they catch small shifts (under about 1.5σ) faster.", "hint": "EWMA and CUSUM are built to catch small shifts."}, {"id": "difficult-39", "set": "Difficult", "num": 39, "q": "An np chart should only be used when:", "options": [{"letter": "A", "text": "The sample size varies"}, {"letter": "B", "text": "You are counting defects, not defectives"}, {"letter": "C", "text": "The sample size is constant"}, {"letter": "D", "text": "The data is continuous"}], "answer": "C", "explanation": "An np chart plots the count of defectives, which only makes sense when the sample size is constant. Otherwise use a p chart.", "hint": "np charts need a constant sample size."}, {"id": "difficult-40", "set": "Difficult", "num": 40, "q": "Fifteen consecutive points sit within ±1σ of the centerline. The most likely cause is:", "options": [{"letter": "A", "text": "An excellent, improved process"}, {"letter": "B", "text": "Stratification, or control limits calculated wrongly"}, {"letter": "C", "text": "A shift in the mean"}, {"letter": "D", "text": "A trend"}], "answer": "B", "explanation": "Points hugging the centerline suggest mixed process streams (stratification) or limits that are wrong or too wide. It is not a sign of a great process.", "hint": "Points hugging the centreline suggest stratification or wrong limits."}]};
+const STUDY_ALL = [
+{id:"dmaic", title:"DMAIC and Six Sigma foundations", html:`
+<p>Six Sigma is a data-driven method for reducing process variation and defects. The core project method is <strong>DMAIC</strong>, five phases run in order:</p>
+<table><tr><th>Phase</th><th>Main question</th><th>Typical outputs</th></tr>
+<tr><td>Define</td><td>What problem matters to the customer, and what is the project scope?</td><td>Project charter, VOC, CTQs, SIPOC, business case</td></tr>
+<tr><td>Measure</td><td>How is the process performing today?</td><td>Data collection plan, MSA (Gage R&R), baseline capability</td></tr>
+<tr><td>Analyze</td><td>Why does the problem happen?</td><td>Validated root causes, hypothesis tests, regression, DOE planning</td></tr>
+<tr><td>Improve</td><td>What change fixes the root causes?</td><td>Tested solution, DOE results, pilot, FMEA updates</td></tr>
+<tr><td>Control</td><td>How do we keep the gains?</td><td>Control plan, SPC charts, SOPs, handover to process owner</td></tr>
+</table>
+<h4>Key ideas</h4>
+<ul>
+<li><strong>Y = f(X):</strong> the output (Y) is a function of the inputs (X). Find the vital few X's that drive Y.</li>
+<li><strong>Common cause</strong> variation is the normal noise of a stable process. <strong>Special cause</strong> variation is an assignable event that makes a process unstable.</li>
+<li><strong>Pareto principle:</strong> about 80% of effects come from about 20% of causes.</li>
+<li><strong>Roles:</strong> Champion (sponsor, clears roadblocks), Master Black Belt (coach, strategy), Black Belt (leads projects full time), Green Belt (part-time project work), Process owner (owns the process after the project).</li>
+</ul>
+<div class="tip"><strong>Exam tip:</strong> Know the order of the phases and which tool belongs to each phase. Many questions are "which phase does this tool belong to?"</div>
+`},
+{id:"lean", title:"Lean, flow and the maths of lead time", html:`
+<p>Lean removes waste and makes work flow smoothly. The eight wastes (DOWNTIME): <strong>D</strong>efects, <strong>O</strong>verproduction, <strong>W</strong>aiting, <strong>N</strong>on-utilized talent, <strong>T</strong>ransportation, <strong>I</strong>nventory, <strong>M</strong>otion, <strong>E</strong>xtra-processing.</p>
+<h4>Value-added and takt</h4>
+<p><strong>Value-added</strong> work is something the customer would pay for. It changes form, fit or function and is right first time.</p>
+<div class="formula">Takt time = Available working time ÷ Customer demand
+
+Example: 450 min × 60 = 27,000 s available
+         900 units demanded
+         Takt = 27,000 ÷ 900 = 30 seconds per unit</div>
+<h4>Process cycle efficiency (PCE)</h4>
+<div class="formula">PCE = Value-added time ÷ Total lead time
+
+Example: 30 min value-added, 10 h = 600 min lead time
+         PCE = 30 ÷ 600 = 0.05 = 5%</div>
+<p>Convert both times to the same unit before dividing. A common trap is mixing hours and minutes.</p>
+<h4>Little's Law</h4>
+<div class="formula">Lead time = WIP ÷ Throughput
+
+Example: WIP = 300 units, output = 60 units per day
+         Lead time = 300 ÷ 60 = 5 days</div>
+<h4>Pull, 5S, SMED, Poka-yoke, OEE</h4>
+<ul>
+<li><strong>Pull system:</strong> downstream consumption triggers production (for example JIT, Kanban). It keeps WIP low.</li>
+<li><strong>5S:</strong> Sort, Set in order, Shine, Standardize, Sustain. It improves workplace organization.</li>
+<li><strong>SMED:</strong> Single-Minute Exchange of Die. It cuts changeover (setup) time, mainly by moving internal steps to external ones.</li>
+<li><strong>Poka-yoke:</strong> mistake-proofing that prevents or catches errors at the source.</li>
+<li><strong>OEE</strong> = Availability × Performance × Quality.
+<div class="formula">Example: 0.90 × 0.95 × 0.99 = 0.846 = 84.6%</div></li>
+</ul>
+<div class="tip"><strong>Exam tip:</strong> Takt is the rate that matches demand. Cycle time is how fast the process actually runs. Lead time is order-to-delivery.</div>
+`},
+{id:"define", title:"Define tools: VOC, CTQ, SIPOC, charter, Kano, cost of quality", html:`
+<h4>Voice of the Customer and CTQs</h4>
+<p>Collect VOC (what customers say), then translate it into measurable <strong>CTQs</strong> (Critical to Quality) using a CTQ tree or VOC table. Before analyzing comments, check their validity and understand the VOB (business) and VOP (process) first.</p>
+<h4>Kano model</h4>
+<ul>
+<li><strong>Must-be (basic):</strong> missing them causes dissatisfaction. Having them adds no extra delight.</li>
+<li><strong>Performance (one-dimensional):</strong> more is better, linearly.</li>
+<li><strong>Delighters (attractive):</strong> unexpected features that delight. Over time they become expected.</li>
+<li><strong>Indifferent:</strong> customers don't care either way.</li>
+</ul>
+<h4>SIPOC</h4>
+<p>SIPOC = Suppliers, Inputs, Process (4 to 7 high-level steps), Outputs, Customers. It sets the process boundaries. If inputs are uncontrollable, validate and work with the suppliers.</p>
+<h4>Project charter and business case</h4>
+<ul>
+<li><strong>Charter:</strong> problem statement, goal statement, scope (what is in and out), team, sponsor, high-level milestones. It does not include a detailed schedule.</li>
+<li><strong>Business case:</strong> financial benefits, costs, ROI and payback. This is where financial impact is documented.</li>
+</ul>
+<h4>Cost of Poor Quality (COPQ)</h4>
+<table><tr><th>Category</th><th>Examples</th></tr>
+<tr><td>Prevention</td><td>Training, planning, mistake-proofing</td></tr>
+<tr><td>Appraisal</td><td>Inspection, testing, audits</td></tr>
+<tr><td>Internal failure</td><td>Scrap, rework found before shipping</td></tr>
+<tr><td>External failure</td><td>Warranty claims, returns, complaints</td></tr>
+</table>
+<div class="tip"><strong>Hidden factory:</strong> rework that final yield figures do not show. Rolled throughput yield (RTY) exposes it.</div>
+`},
+{id:"data", title:"Measure: data types, descriptive stats and distributions", html:`
+<h4>Data types</h4>
+<ul>
+<li><strong>Continuous:</strong> measured on a scale, can take any value (temperature, time, weight).</li>
+<li><strong>Discrete (count):</strong> whole numbers (number of errors, number of complaints).</li>
+<li><strong>Attribute (categorical):</strong> pass/fail, colour. Nominal has no order; ordinal has order.</li>
+</ul>
+<h4>Descriptive statistics with worked example</h4>
+<p>Data: 4, 9, 2, 7, 5</p>
+<div class="formula">Mean (x̄)  = (4 + 9 + 2 + 7 + 5) ÷ 5 = 27 ÷ 5 = 5.4
+Range     = max − min = 9 − 2 = 7
+Median    = middle of sorted (2, 4, 5, 7, 9) = 5
+Sample variance  s² = Σ(x − x̄)² ÷ (n − 1)
+Sample std dev   s  = √s²</div>
+<p>Deviations from 5.4: −1.4, 3.6, −3.4, 1.6, −0.4. Squares: 1.96, 12.96, 11.56, 2.56, 0.16 (sum 29.2). So s² = 29.2 ÷ 4 = 7.3 and s = √7.3 ≈ 2.70.</p>
+<h4>Which measure to use</h4>
+<ul>
+<li>Mean and standard deviation for roughly symmetric data.</li>
+<li>Median and interquartile range (IQR = Q3 − Q1) when outliers are present, because they resist extreme values.</li>
+<li>Variance is the square of the standard deviation (σ² is variance).</li>
+</ul>
+<h4>Normal distribution and the empirical rule</h4>
+<table><tr><th>Range</th><th>Share of data</th></tr><tr><td>±1σ</td><td>68.27%</td></tr><tr><td>±2σ</td><td>95.45%</td></tr><tr><td>±3σ</td><td>99.73%</td></tr></table>
+<div class="formula">Z-score: Z = (x − μ) ÷ σ
+Example: mean 30, σ = 3, target 25 → Z = (25 − 30) ÷ 3 = −1.67</div>
+<h4>Standard error and the Central Limit Theorem</h4>
+<div class="formula">Standard error of the mean: SE = σ ÷ √n
+
+Example: σ = 12, n = 36 → SE = 12 ÷ 6 = 2</div>
+<p>The Central Limit Theorem says that as n grows (often n ≥ 30), the distribution of sample means approaches normal, whatever the population shape. It describes the spread of means, not the standard deviation of a single sample.</p>
+<h4>Sampling</h4>
+<ul><li><strong>Random:</strong> every item has an equal chance.</li><li><strong>Stratified:</strong> split into groups, then sample randomly within each group.</li><li><strong>Systematic:</strong> every k-th item.</li><li><strong>Cluster:</strong> randomly pick whole clusters.</li></ul>
+<div class="tip"><strong>Sample size for a mean:</strong> n = (z × σ ÷ E)². Example: z = 1.96, σ = 10, margin E = 2 → (1.96 × 10 ÷ 2)² = 96.04, round up to 97.</div>
+<div class="tip"><strong>Sample size for a proportion:</strong> n = z² × p(1 − p) ÷ E². Example: p = 0.30, E = 0.05, 95% → 1.96² × 0.3 × 0.7 ÷ 0.05² = 322.7, round up to 323 (practice answers often round to 325).</div>
+`},
+{id:"msa", title:"Measure: Measurement System Analysis and Gage R&R", html:`
+<p>Before using data, check the measurement system. If the gage is poor, every later conclusion is poor.</p>
+<h4>Properties of a measurement system</h4>
+<ul>
+<li><strong>Bias:</strong> difference between the observed average and the true reference value. It is an accuracy error. Calibration reduces bias.</li>
+<li><strong>Linearity:</strong> whether bias changes across the operating range of the gage.</li>
+<li><strong>Stability:</strong> consistency of measurements over time. Track a reference part on an X̄-R or I-MR chart. An in-control chart means the system is stable.</li>
+<li><strong>Repeatability:</strong> same appraiser, same part, same gage, repeated measurements (equipment variation).</li>
+<li><strong>Reproducibility:</strong> different appraisers measuring the same parts (appraiser variation).</li>
+<li><strong>Discrimination (resolution):</strong> the gage can separate small differences. Number of distinct categories ndc ≥ 5 is the AIAG guideline.</li>
+</ul>
+<h4>Gage R&R thresholds (AIAG)</h4>
+<table><tr><th>%Study variation (%SV)</th><th>Decision</th></tr>
+<tr><td>Under 10%</td><td>Acceptable</td></tr>
+<tr><td>10% to 30%</td><td>May be acceptable depending on use and cost</td></tr>
+<tr><td>Over 30%</td><td>Not acceptable: improve the measurement system</td></tr></table>
+<div class="formula">%SV = 100 × (σ_measurement ÷ σ_total)
+%Contribution = 100 × (σ²_measurement ÷ σ²_total)
+
+Example: %contribution = 9%  →  %SV = √0.09 = 0.30 = 30%
+
+Example: total variation 10, measurement variation 2 → 2 ÷ 10 = 20%</div>
+<div class="tip"><strong>Trap:</strong> %contribution is variance-based and %SV is standard-deviation-based. Check which one the question asks for.</div>
+<h4>Attribute measurement systems</h4>
+<p>For pass/fail ratings, use the <strong>Kappa statistic</strong> to measure agreement between appraisers beyond chance.</p>
+`},
+{id:"capability", title:"Measure: process capability, sigma level, DPMO and RTY", html:`
+<h4>Specification limits</h4>
+<p>USL is the upper spec limit and LSL is the lower spec limit. They come from the customer. Control limits come from the process data and are different.</p>
+<h4>Cp and Cpk</h4>
+<div class="formula">Cp  = (USL − LSL) ÷ (6σ)            (spread only, ignores centring)
+Cpk = min[(USL − μ), (μ − LSL)] ÷ (3σ)    (spread and centring)
+
+Ppk and Pp use the overall (long-term) σ.
+Cp and Cpk use the within-subgroup (short-term) σ.</div>
+<div class="example"><strong>Worked example:</strong> USL = 110, LSL = 90, mean μ = 104, σ = 2.5
+<br>Cp = (110 − 90) ÷ (6 × 2.5) = 20 ÷ 15 = <strong>1.33</strong>
+<br>Cpk = min[(110 − 104), (104 − 90)] ÷ (3 × 2.5) = min[6, 14] ÷ 7.5 = 6 ÷ 7.5 = <strong>0.80</strong>
+<br>Interpretation: the spread is fine (Cp = 1.33), but the mean sits too close to USL. Centre the mean first.</div>
+<div class="example"><strong>Another example:</strong> USL = 100, LSL = 80, μ = 90, σ = 2
+<br>Cp = 20 ÷ 12 = 1.67 and Cpk = min[10, 10] ÷ 6 = 1.67</div>
+<div class="example"><strong>Example:</strong> mean 50, σ = 5, LSL = 40, USL = 60 → Cpk = min[10, 10] ÷ 15 = <strong>0.67</strong></div>
+<p>Benchmarks: Cpk ≥ 1.33 is usually capable. Check stability first. An unstable process cannot be judged capable.</p>
+<h4>DPMO and sigma level</h4>
+<div class="formula">DPMO = (defects ÷ (units × opportunities per unit)) × 1,000,000
+
+Example: 50 defects, 500 units, 4 opportunities each
+         DPMO = 50 ÷ 2,000 × 1,000,000 = 25,000</div>
+<table><tr><th>Sigma level (with 1.5σ shift)</th><th>DPMO</th></tr>
+<tr><td>3σ</td><td>66,807</td></tr><tr><td>4σ</td><td>6,210</td></tr><tr><td>5σ</td><td>233</td></tr><tr><td>6σ</td><td>3.4</td></tr></table>
+<h4>Defect rate and yields</h4>
+<div class="formula">Defect rate = defectives ÷ sample size
+Example: 10 ÷ 200 = 0.05 = 5%
+
+Rolled throughput yield (RTY) = product of step yields
+Example: 0.95 × 0.90 × 0.98 = 0.838 = 83.8%
+
+First pass yield (Poisson, DPU defects per unit) = e^(−DPU)
+Example: DPU = 0.25 → e^(−0.25) = 0.779 = 77.9%</div>
+<h4>Normal probability with Z</h4>
+<div class="example"><strong>Example:</strong> mean 50, σ = 4, USL = 58 → Z = (58 − 50) ÷ 4 = 2.0. The area beyond Z = 2 is about 2.28% of output above the USL.</div>
+`},
+{id:"tests", title:"Analyze: hypothesis testing and comparing groups", html:`
+<h4>The logic</h4>
+<ul>
+<li><strong>H0</strong> (null): no difference or no effect. <strong>H1</strong> (alternative): there is a difference.</li>
+<li><strong>α</strong> (alpha) is the risk of rejecting a true H0 (Type I error, a false alarm). Standard value 0.05.</li>
+<li><strong>β</strong> is the risk of failing to reject a false H0 (Type II error, a miss).</li>
+<li><strong>Power = 1 − β.</strong> It is the chance of detecting a real effect. Power rises when n rises, when α rises, or when the true difference is larger.</li>
+<li><strong>p-value:</strong> the probability of data at least this extreme if H0 were true. If p < α, reject H0. Never "accept" H0.</li>
+</ul>
+<div class="example"><strong>Example:</strong> p = 0.03 and α = 0.05 → 0.03 is below 0.05, so reject H0. The result is statistically significant. "3% chance the null is true" is a common misreading. It is actually the chance of data this extreme if H0 is true.</div>
+<h4>Choosing the test</h4>
+<table>
+<tr><th>Question</th><th>Test</th></tr>
+<tr><td>One mean vs target, σ unknown</td><td>1-sample t-test: t = (x̄ − μ) ÷ (s ÷ √n), df = n − 1</td></tr>
+<tr><td>Two independent means</td><td>2-sample t-test (Welch's if variances differ)</td></tr>
+<tr><td>Same subjects before and after</td><td>Paired t-test on the differences</td></tr>
+<tr><td>Three or more means, normal</td><td>One-way ANOVA</td></tr>
+<tr><td>Two variances, normal</td><td>F-test: F = s₁² ÷ s₂²</td></tr>
+<tr><td>Two categorical variables related?</td><td>Chi-square test of independence, df = (rows − 1)(cols − 1)</td></tr>
+<tr><td>Non-normal, two groups</td><td>Mann-Whitney</td></tr>
+<tr><td>Non-normal, three or more groups</td><td>Kruskal-Wallis (chi-square distributed statistic)</td></tr>
+<tr><td>Equal variances, non-normal, 3+ groups</td><td>Levene's test</td></tr>
+<tr><td>Is data normal?</td><td>Anderson-Darling: H0 = normal. p < α means non-normal.</td></tr>
+</table>
+<h4>ANOVA maths</h4>
+<div class="formula">Three groups, 10 observations each (N = 30)
+df between = k − 1 = 2
+df within  = N − k = 27
+F = MS between ÷ MS within
+
+Example: MS between = 40, MS within = 8 → F = 40 ÷ 8 = 5</div>
+<h4>Confidence intervals</h4>
+<div class="example"><strong>Example:</strong> a 95% CI for a difference of −1.2 to 3.8 contains zero, so no significant difference at the 95% level. Fail to reject H0.</div>
+<div class="formula">Proportion CI: p ± z × √(p(1 − p) ÷ n)
+Example: p = 0.5, n = 60 → SE = √(0.25 ÷ 60) = 0.0645
+         95%: 0.5 ± 1.96 × 0.0645 = 0.374 to 0.626 (37% to 63%)</div>
+<h4>Multiple tests</h4>
+<div class="formula">P(at least one false alarm in n tests) = 1 − (1 − α)^n
+Example: 10 tests at α = 0.05 → 1 − 0.95^10 = 0.40</div>
+<p>This is why one ANOVA is used instead of many separate t-tests.</p>
+`},
+{id:"regression", title:"Analyze: correlation, regression, residuals and VIF", html:`
+<h4>Correlation</h4>
+<p>Correlation r ranges from −1 to +1. A value near ±1 means a strong linear relationship. Correlation does not prove causation: a third variable may drive both.</p>
+<h4>Simple linear regression</h4>
+<div class="formula">Model: ŷ = b0 + b1·x
+Example: ŷ = 12 + 3.5x → at x = 4, ŷ = 12 + 14 = 26
+
+R² = 1 − SSE ÷ SST = share of variation in Y explained by X
+Example: R² = 0.81 → r = √0.81 = 0.9 (for simple regression)</div>
+<h4>Adjusted R² and Predicted R²</h4>
+<ul>
+<li><strong>R²</strong> never drops when you add a predictor, even a useless one.</li>
+<li><strong>Adjusted R²</strong> penalizes useless predictors, so it can fall.</li>
+<li><strong>Predicted R²</strong> estimates how well the model predicts new observations. Use it to judge predictive power.</li>
+</ul>
+<h4>Residual checks</h4>
+<ul>
+<li>Random scatter around zero: good.</li>
+<li>Funnel shape (spread grows with fitted values): non-constant variance, a violated assumption.</li>
+<li>Two points far from zero: check for special causes or data errors before treating them.</li>
+<li><strong>Durbin-Watson</strong> tests autocorrelation between residuals.</li>
+</ul>
+<h4>Multicollinearity and VIF</h4>
+<div class="formula">VIF = 1 ÷ (1 − R²_j)
+VIF below about 5 is fine. VIF of 10 or more signals multicollinearity.
+Action: drop or combine the offending predictor, then refit.</div>
+<p>High VIF inflates the standard errors of coefficients, making individual effects unreliable.</p>
+<h4>Best subsets and Mallows Cp</h4>
+<p>Mallows Cp compares the precision of reduced models with the full model. Pick a model whose Cp is close to its number of parameters.</p>
+`},
+{id:"doe", title:"Improve: Design of Experiments (DOE)", html:`
+<h4>Vocabulary</h4>
+<ul>
+<li><strong>Factor:</strong> an input (X) deliberately changed. <strong>Level:</strong> the setting used (low, high).</li>
+<li><strong>Response:</strong> the output (Y) measured.</li>
+<li><strong>Replicate:</strong> repeat runs to estimate pure error. <strong>Center point:</strong> a middle setting used to detect curvature.</li>
+</ul>
+<h4>Run counts</h4>
+<div class="formula">Full factorial, k factors at 2 levels: runs = 2^k
+  3 factors → 8 runs     4 factors → 16 runs
+
+Fractional factorial: runs = 2^(k − p)
+  2^(5−1) = 2^4 = 16 runs    (half of 32)
+  2^(9−4) = 2^5 = 32 runs    (quarter fraction)
+  2^(7−4) = 2^3 = 8 runs     (saturated, Resolution III)</div>
+<h4>Main effects and interactions (2² example)</h4>
+<table><tr><th>Run</th><th>A</th><th>B</th><th>Response</th></tr>
+<tr><td>(1)</td><td>−</td><td>−</td><td>20</td></tr><tr><td>a</td><td>+</td><td>−</td><td>30</td></tr>
+<tr><td>b</td><td>−</td><td>+</td><td>25</td></tr><tr><td>ab</td><td>+</td><td>+</td><td>55</td></tr></table>
+<div class="formula">Main effect A = avg(A+) − avg(A−) = ((30+55) ÷ 2) − ((20+25) ÷ 2)
+              = 42.5 − 22.5 = 20
+
+Interaction AB = [(ab + (1)) − (a + b)] ÷ 2
+              = [(55 + 20) − (30 + 25)] ÷ 2 = (75 − 55) ÷ 2 = 10
+
+Trap: 20 is the main effect of A, not the AB interaction.</div>
+<p>Main effect = average at high level − average at low level. Non-parallel lines on an interaction plot mean an interaction exists.</p>
+<h4>Aliasing and resolution</h4>
+<ul>
+<li><strong>Aliasing (confounding):</strong> an estimate mixes with another effect, usually a higher-order interaction.</li>
+<li><strong>Resolution III:</strong> main effects are aliased with two-factor interactions. Screening only.</li>
+<li><strong>Resolution IV:</strong> main effects are clear of two-factor interactions, but two-factor interactions alias each other.</li>
+<li><strong>Resolution V:</strong> main effects and two-factor interactions are clear of each other. Practical for more than 4 factors.</li>
+</ul>
+<div class="example"><strong>Example:</strong> a 2⁴⁻¹ design uses the generator I = ABCD. Third-order effects alias with main effects, and second-order effects alias with each other.</div>
+<h4>Randomization, blocking and center points</h4>
+<ul>
+<li><strong>Randomization</strong> spreads uncontrolled drift and lurking variables across runs, which keeps conclusions valid.</li>
+<li><strong>Blocking</strong> groups runs under similar nuisance conditions (day, batch, shift) to isolate the nuisance effect and increase precision.</li>
+<li><strong>Center points</strong> detect curvature. If the center average differs from the corner average, the response is curved.</li>
+<li><strong>Response surface (CCD):</strong> adds axial points to model curvature. <strong>Plackett-Burman:</strong> many factors in few runs for screening.</li>
+</ul>
+<h4>Coded units</h4>
+<div class="formula">Coded value = (x − center) ÷ (half the range)
+Example: temperature 55 to 65 °C → centre 60 → coded −1, 0, +1 (60 is the centre point, so it codes to 0).</div>
+`},
+{id:"improve-tools", title:"Improve: solution selection, FMEA and SMED", html:`
+<h4>Generating and selecting solutions</h4>
+<ul>
+<li><strong>Brainstorming:</strong> generate many ideas first. Defer judgment so people share freely.</li>
+<li><strong>Criteria (prioritization) matrix:</strong> score each option against weighted criteria, then compare totals.</li>
+<li><strong>Pugh matrix:</strong> compare options against a baseline concept on each criterion (+, 0, −).</li>
+<li><strong>Pilot:</strong> test on a small scale to confirm results and find problems before full rollout.</li>
+</ul>
+<h4>FMEA and the Risk Priority Number</h4>
+<div class="formula">RPN = Severity × Occurrence × Detection (each usually rated 1 to 10)
+Example: S = 8, O = 5, D = 4 → RPN = 8 × 5 × 4 = 160</div>
+<h4>SMED</h4>
+<p>Single-Minute Exchange of Die cuts changeover time. Separate internal steps (machine must be stopped) from external steps (can be done while running), then convert internal steps to external and streamline the rest.</p>
+<h4>Cause-and-effect (fishbone)</h4>
+<p>Also called the Ishikawa diagram. The 6Ms: Man, Machine, Method, Material, Measurement, Mother Nature (environment). Use it to brainstorm causes, then verify them with data.</p>
+<h4>Cause and effect matrix</h4>
+<p>Scores the relationship between inputs and outputs, usually on a 1, 3, 9 scale. A score of 9 is strong, 3 is moderate, 1 is weak. It is structurally similar to FMEA.</p>
+`},
+{id:"control-charts", title:"Control: control charts, limits and rules", html:`
+<h4>Anatomy</h4>
+<p>Centre line = process average. Control limits = centre ± 3σ, calculated from process data. Specification limits come from the customer and are never the same thing.</p>
+<h4>Choosing the chart</h4>
+<table>
+<tr><th>Data</th><th>Subgroups</th><th>Chart</th></tr>
+<tr><td>Continuous</td><td>2 to 9 per subgroup</td><td>X̄-R</td></tr>
+<tr><td>Continuous</td><td>10 or more per subgroup</td><td>X̄-S</td></tr>
+<tr><td>Continuous</td><td>Single readings</td><td>I-MR (individuals and moving range)</td></tr>
+<tr><td>Proportion defective, varying n</td><td>Varying</td><td>p chart</td></tr>
+<tr><td>Count of defectives, constant n</td><td>Constant</td><td>np chart</td></tr>
+<tr><td>Count of defects, constant area</td><td>Constant</td><td>c chart</td></tr>
+<tr><td>Defects per unit, varying area</td><td>Varying</td><td>u chart</td></tr>
+<tr><td>Small shifts, smooth monitoring</td><td>Any</td><td>EWMA or CUSUM</td></tr>
+</table>
+<h4>Limit formulas</h4>
+<div class="formula">X̄ chart:   UCL = X̄̄ + A2 × R̄     LCL = X̄̄ − A2 × R̄
+R chart:   UCL = D4 × R̄        LCL = D3 × R̄
+  n = 5: A2 = 0.577, D3 = 0, D4 = 2.114
+
+I-MR:      Individuals UCL = x̄ + 2.66 × MR̄
+           MR chart UCL = 3.267 × MR̄  (n = 2)
+
+p chart:   p̄ ± 3 √(p̄(1 − p̄) ÷ n)
+np chart:  n·p̄ ± 3 √(n·p̄(1 − p̄))
+c chart:   c̄ ± 3 √c̄
+u chart:   ū ± 3 √(ū ÷ n)</div>
+<div class="example"><strong>Worked example (X̄-R):</strong> grand mean X̄̄ = 50, average range R̄ = 4, n = 5
+<br>UCL = 50 + 0.577 × 4 = 50 + 2.31 = <strong>52.31</strong>
+<br>LCL = 50 − 2.31 = <strong>47.69</strong></div>
+<div class="example"><strong>Worked example (I-MR):</strong> mean 100, average moving range 3
+<br>UCL = 100 + 2.66 × 3 = <strong>107.98</strong></div>
+<div class="example"><strong>Worked example (np):</strong> n = 250, average defectives 28
+<br>p̄ = 28 ÷ 250 = 0.112. Limits = 28 ± 3 × √(28 × 0.888) = 28 ± 14.9 → <strong>13 to 43</strong></div>
+<div class="example"><strong>Worked example (p):</strong> n = 250, p̄ = 0.193
+<br>SE = √(0.193 × 0.807 ÷ 250) = 0.0249. Limits = 0.193 ± 0.075 → <strong>0.12 to 0.27</strong></div>
+<h4>Signals of special cause</h4>
+<ul>
+<li>One point beyond 3σ.</li>
+<li>A long run (about 8 or 9) on one side of the centre line: the mean has shifted.</li>
+<li>A steady trend of points rising or falling.</li>
+<li>Points hugging the centre line (within ±1σ): possible stratification or wrong limits.</li>
+</ul>
+<h4>Maintaining limits</h4>
+<p>Recalculate limits only after a verified, sustained change, such as a completed improvement. Recalculating after every signal hides real problems.</p>
+<div class="tip"><strong>Stable vs capable:</strong> a stable process has predictable output. A capable process meets spec. Stable does not automatically mean capable.</div>
+`},
+{id:"control-plan", title:"Control: control plan, reaction plans and sustaining gains", html:`
+<h4>Control plan</h4>
+<p>The control plan documents how the improved process is monitored: what to measure, how often, by whom, using which chart or check, and the specification each check protects.</p>
+<h4>Reaction plan</h4>
+<p>The reaction plan says exactly what the operator does when the process goes out of control, including who to call and how to contain suspect product. It is the part of the control plan that handles signals.</p>
+<h4>5S and visual management</h4>
+<ul>
+<li>Sort (remove the unneeded), Set in order (a place for everything), Shine (clean), Standardize (rules), Sustain (keep it up).</li>
+<li>Visual tools include andon lights, kanban boards, and shadow boards.</li>
+<li>SOP = Standard Operating Procedure, a documented method for consistent work.</li>
+</ul>
+<h4>Handover and closure</h4>
+<p>At project closure, the process owner takes ownership of the improved process and the control plan. The Black Belt supports the handover and the Champion confirms the business result.</p>
+<h4>Statistical control</h4>
+<p>A process is in statistical control when only common cause variation is present. A process can be in control and still fail the spec. Control is about stability, not about meeting the customer.</p>
+<div class="tip"><strong>Quick check:</strong> "in control" is about stability. "Capable" is about meeting the spec. Keep the two apart in your answers.</div>
+`},
+
+{id:"define-metrics", title:"Define: Six Sigma metrics and cost of poor quality", html:`
+<p>Syllabus 1.1 and 1.2. Know these metrics well, because many exam questions turn one metric into another.</p>
+<table><tr><th>Metric</th><th>Formula</th><th>Meaning</th></tr>
+<tr><td>DPU (defects per unit)</td><td>Defects ÷ Units</td><td>Average defects on one unit</td></tr>
+<tr><td>DPO (defects per opportunity)</td><td>Defects ÷ (Units × Opportunities)</td><td>Defect rate per chance to go wrong</td></tr>
+<tr><td>DPMO</td><td>DPO × 1,000,000</td><td>Defects per million opportunities</td></tr>
+<tr><td>FTY (first time yield)</td><td>Good units first time ÷ Units started</td><td>Share passing a step without rework</td></tr>
+<tr><td>RTY (rolled throughput yield)</td><td>FTY₁ × FTY₂ × … × FTYₙ</td><td>Chance a unit passes every step with no rework</td></tr>
+<tr><td>Cycle time</td><td>Time between two units leaving the process</td><td>Pace of the process itself</td></tr></table>
+<div class="example"><strong>Worked example:</strong> 200 units, 3 opportunities each, 30 defects.
+<br>DPO = 30 ÷ (200 × 3) = 0.05. DPMO = 0.05 × 1,000,000 = <strong>50,000</strong>.
+<br>DPU = 30 ÷ 200 = 0.15.</div>
+<div class="example"><strong>Worked example (RTY):</strong> three steps with FTY 95%, 90% and 98%.
+<br>RTY = 0.95 × 0.90 × 0.98 = <strong>0.838 (83.8%)</strong>. The overall yield is lower than any single step, which is why RTY exposes rework.</div>
+<h4>Cost of poor quality (COPQ)</h4>
+<p>Prevention (training, planning), appraisal (inspection, testing), internal failure (scrap and rework found before shipping), and external failure (warranty, returns, complaints). External failure is usually the most expensive.</p>
+<h4>Pareto principle</h4>
+<p>Rank causes by frequency or cost, then focus on the vital few. Usually about 80% of effects come from about 20% of causes.</p>
+<div class="tip"><strong>Exam tip:</strong> DPMO and DPU are different. A process can have a low DPU but a high DPMO if it has many opportunities per unit.</div>
+`},
+{id:"project-selection", title:"Define: project selection, business case and financial evaluation", html:`
+<p>Syllabus 1.3. Project selection links the problem to business strategy and money.</p>
+<h4>Selecting projects</h4>
+<ul>
+<li>Score candidate projects on <strong>impact</strong> (cost, customer, safety), <strong>effort</strong> (time, people, cost), and <strong>alignment</strong> with strategy. Use a prioritization matrix.</li>
+<li>Choose projects with high impact and manageable effort first.</li>
+</ul>
+<h4>Financial evaluation</h4>
+<div class="formula">Payback period = Initial investment ÷ Annual net savings
+Example: investment 60,000, annual savings 20,000 → payback = 3 years
+
+ROI = (Total gain − Cost) ÷ Cost
+Example: gain 150,000, cost 100,000 → ROI = 50,000 ÷ 100,000 = 50%
+
+NPV = Σ (CF_t ÷ (1 + r)^t) − Initial investment
+Example: invest 100 now, receive 60 at t = 1 and 60 at t = 2, r = 10%
+  NPV = 60 ÷ 1.10 + 60 ÷ 1.21 − 100 = 54.55 + 49.59 − 100 = 4.13  (positive, so accept)</div>
+<h4>Business case and charter</h4>
+<ul>
+<li><strong>Business case:</strong> the financial argument: benefits, costs, payback, ROI, strategic fit.</li>
+<li><strong>Project charter:</strong> problem statement, goal, scope (in and out), team, sponsor, high-level milestones. Detailed schedules belong to planning, not the charter.</li>
+<li><strong>Project metrics:</strong> primary metric (Y), secondary metrics, and guardrail metrics that must not get worse.</li>
+</ul>
+<div class="tip"><strong>Exam tip:</strong> If a question asks for financial benefits and projected impact, the answer is the business case, not the charter.</div>
+`},
+{id:"measure-process", title:"Measure: process definition, X-Y diagram and FMEA", html:`
+<p>Syllabus 2.1. Before measuring, define the process and the inputs that drive the outputs.</p>
+<h4>Process mapping</h4>
+<ul>
+<li><strong>Oval:</strong> start or end. <strong>Rectangle:</strong> process step. <strong>Diamond:</strong> decision. <strong>Arrow:</strong> flow.</li>
+<li><strong>SIPOC:</strong> high-level view of the process (Define). <strong>Value stream map (VSM):</strong> shows material and information flow with lead time and value-added time (Lean).</li>
+</ul>
+<h4>X-Y diagram</h4>
+<p>Lists the key outputs (Y) and rates each by importance to the customer. Lists the process inputs (X) and scores how strongly each one affects each Y. The highest total scores are the X's to measure and analyze first.</p>
+<div class="example"><strong>How to use it:</strong> if input X1 scores 9 against the most important Y and X2 scores 1, measure X1 first in the data collection plan.</div>
+<h4>FMEA (Failure Mode and Effects Analysis)</h4>
+<div class="formula">RPN = Severity (S) × Occurrence (O) × Detection (D)
+Example: S = 8, O = 5, D = 4 → RPN = 160
+
+After actions: S = 8, O = 2, D = 2 → RPN = 32 (risk reduced by 80%)</div>
+<ul>
+<li><strong>Severity:</strong> impact on the customer. <strong>Occurrence:</strong> how often the cause happens. <strong>Detection:</strong> how well current controls catch it (a high number means poor detection).</li>
+<li>Focus on high RPNs and any item with a high severity, even if the RPN is moderate.</li>
+</ul>
+<div class="tip"><strong>Exam tip:</strong> the fishbone (Ishikawa) diagram also belongs to this syllabus section. It finds potential causes, and data then confirms them.</div>
+`},
+{id:"graphical", title:"Measure: graphical analysis and checking normality", html:`
+<p>Syllabus 2.2. Always look at the data before you calculate.</p>
+<ul>
+<li><strong>Histogram:</strong> shape and spread. Look for skew, bimodal peaks, gaps and outliers.</li>
+<li><strong>Box plot:</strong> median (centre line), box = IQR (Q1 to Q3), whiskers, and outliers beyond the fences.</li>
+<li><strong>Run chart or time series:</strong> trends and patterns over time.</li>
+<li><strong>Probability plot:</strong> data close to a straight line suggests a normal distribution.</li>
+</ul>
+<div class="formula">IQR = Q3 − Q1
+Lower fence = Q1 − 1.5 × IQR     Upper fence = Q3 + 1.5 × IQR
+
+Example: Q1 = 5, Q3 = 9 → IQR = 4
+  Upper fence = 9 + 6 = 15  → a value of 16 is an outlier on a box plot</div>
+<h4>Skewness and normality</h4>
+<ul>
+<li>Mean greater than median: right (positive) skew. Mean less than median: left (negative) skew.</li>
+<li>Anderson-Darling test: H0 = data is normal. If p is below α (usually 0.05), the data is non-normal.</li>
+</ul>
+<div class="tip"><strong>Exam tip:</strong> for non-normal data, use the median and IQR rather than the mean and standard deviation.</div>
+`},
+{id:"discrete", title:"Measure: attribute capability and attribute agreement", html:`
+<p>Syllabus 2.3 and 2.4. Attribute data (pass/fail, counts) needs different measures.</p>
+<h4>Attribute capability</h4>
+<p>Use DPU, DPMO, FTY and RTY (see the Define metrics section). Convert DPMO to a sigma level using the 1.5σ-shift table.</p>
+<h4>Attribute agreement (Kappa)</h4>
+<div class="formula">Kappa κ = (P_observed − P_chance) ÷ (1 − P_chance)
+
+Example: appraisers agree on 90% of parts, and chance alone would give 50% agreement
+  κ = (0.90 − 0.50) ÷ (1 − 0.50) = 0.40 ÷ 0.50 = 0.80</div>
+<ul>
+<li>κ above 0.75 is usually good agreement. Below 0.40 is poor.</li>
+<li>Attribute MSA also checks each appraiser against the known standard (effectiveness), and compares appraisers with each other (agreement).</li>
+</ul>
+<h4>Monitoring attribute processes</h4>
+<p>Use p, np, c and u charts (see the control charts section) to monitor the attribute rates over time.</p>
+`},
+{id:"multivari", title:"Analyze: patterns of variation, multi-vari analysis and distributions", html:`
+<p>Syllabus 3.1. Find which family of variation is the biggest before testing causes.</p>
+<h4>Three families of variation</h4>
+<ul>
+<li><strong>Positional (within-piece):</strong> variation inside one part, such as the top to the bottom of a casting.</li>
+<li><strong>Cyclical (piece-to-piece):</strong> variation between parts made close in time.</li>
+<li><strong>Temporal (time-to-time):</strong> variation between shifts, days or batches.</li>
+</ul>
+<p>The <strong>multi-vari chart</strong> plots the range of readings for each family. The family with the biggest spread is the first to investigate.</p>
+<div class="example"><strong>Example:</strong> within-piece range 0.4 mm, piece-to-piece range 3.2 mm, shift-to-shift range 0.6 mm. Piece-to-piece is the largest source. Investigate what changes from piece to piece, such as fixture wear or tool position.</div>
+<h4>Classes of distributions</h4>
+<table><tr><th>Distribution</th><th>Typical use</th></tr>
+<tr><td>Normal</td><td>Continuous measurements with symmetric spread</td></tr>
+<tr><td>Lognormal</td><td>Positively skewed data that becomes normal after a log transform</td></tr>
+<tr><td>Binomial</td><td>Number of defectives in a fixed sample of n</td></tr>
+<tr><td>Poisson</td><td>Number of defects in a fixed unit or area</td></tr>
+<tr><td>Exponential</td><td>Time between random events</td></tr>
+<tr><td>Weibull</td><td>Life and reliability data (time to failure)</td></tr>
+<tr><td>Mixture or bimodal</td><td>Two process streams (different machines or shifts)</td></tr></table>
+`},
+{id:"inference", title:"Analyze: inferential statistics, sampling and the central limit theorem", html:`
+<p>Syllabus 3.2. Inference uses a sample to say something about a population.</p>
+<h4>Sampling distributions and standard error</h4>
+<div class="formula">Standard error of the mean: SE = s ÷ √n
+Example: s = 5, n = 25 → SE = 5 ÷ 5 = 1</div>
+<h4>Confidence interval for a mean (σ unknown)</h4>
+<div class="formula">x̄ ± t × (s ÷ √n), with df = n − 1
+
+Example: x̄ = 50, s = 5, n = 25, t(0.975, df = 24) = 2.064
+  50 ± 2.064 × 1 = 47.94 to 52.06</div>
+<h4>Central Limit Theorem (CLT)</h4>
+<ul>
+<li>As n grows (usually n ≥ 30 is a common guide), the distribution of sample means becomes approximately normal, whatever the population shape.</li>
+<li>This is why t-tests and X̄ charts work even when the individual data is not perfectly normal, provided the sample is large enough and the data is not extremely skewed.</li>
+</ul>
+<h4>Sampling methods</h4>
+<p>Random, stratified (sample within each group), systematic (every k-th item), and cluster (whole groups chosen at random). Choose a method that represents the whole process.</p>
+<div class="tip"><strong>Exam tip:</strong> the CLT is about the distribution of sample means, not the population or a single sample's standard deviation.</div>
+`},
+{id:"nonparam", title:"Analyze: hypothesis tests for non-normal data and proportions", html:`
+<p>Syllabus 3.5. Use these when the normality assumption fails or the data is categorical.</p>
+<table><tr><th>Situation</th><th>Test</th></tr>
+<tr><td>Median of one sample vs target</td><td>1-sample sign test, or Wilcoxon signed-rank (more powerful)</td></tr>
+<tr><td>Paired, non-normal</td><td>Wilcoxon signed-rank</td></tr>
+<tr><td>Two independent groups, non-normal</td><td>Mann-Whitney</td></tr>
+<tr><td>Three or more independent groups, non-normal</td><td>Kruskal-Wallis</td></tr>
+<tr><td>Several groups, compare medians</td><td>Mood's median test</td></tr>
+<tr><td>Several matched blocks, non-normal</td><td>Friedman</td></tr>
+<tr><td>Two proportions</td><td>Two-proportion z-test</td></tr>
+<tr><td>Counts in categories</td><td>Chi-square (goodness of fit or independence)</td></tr></table>
+<h4>Two-proportion z-test</h4>
+<div class="formula">Pooled p = (x1 + x2) ÷ (n1 + n2)
+SE = √( p(1 − p) × (1/n1 + 1/n2) )
+z = (p1 − p2) ÷ SE
+
+Example: p1 = 0.20 (n = 100), p2 = 0.10 (n = 100)
+  pooled p = 0.15
+  SE = √(0.15 × 0.85 × 0.02) = √0.00255 = 0.0505
+  z = 0.10 ÷ 0.0505 = 1.98 → p ≈ 0.048, so significant at α = 0.05</div>
+<h4>Chi-square goodness of fit</h4>
+<div class="formula">χ² = Σ (Observed − Expected)² ÷ Expected
+df = number of categories − 1</div>
+<div class="tip"><strong>Exam tip:</strong> Mann-Whitney compares two groups, Kruskal-Wallis compares three or more, and Friedman handles matched blocks.</div>
+`},
+{id:"multireg", title:"Improve: multiple regression, prediction intervals and Box-Cox", html:`
+<p>Syllabus 4.2. Extends simple regression to several inputs.</p>
+<div class="formula">Multiple model: Y = b0 + b1·X1 + b2·X2 + … + error
+
+Confidence interval (CI) for the mean response at X0: narrower.
+Prediction interval (PI) for a single new observation: wider.
+A PI always includes more uncertainty than a CI at the same X0.</div>
+<ul>
+<li><strong>Adjusted R²</strong> and <strong>VIF</strong> check model quality and multicollinearity (see the regression section).</li>
+<li><strong>Non-linear terms:</strong> add X² or interactions when the residuals show curvature. Interpret terms together, not one by one.</li>
+</ul>
+<h4>Box-Cox transformation</h4>
+<div class="formula">Y(λ) = (Y^λ − 1) ÷ λ   for λ ≠ 0
+Y(0) = ln(Y)
+
+Common choices: λ = 1 (no change), λ = 0.5 (square root), λ = 0 (log), λ = −1 (reciprocal)</div>
+<p>Use Box-Cox when residuals are non-normal or the variance grows with the mean. Pick the λ that makes the residuals closest to normal, then interpret results on the transformed scale.</p>
+`},
+{id:"doe-intro", title:"Improve: designed experiments, objectives and design considerations", html:`
+<p>Syllabus 4.3. Plan the experiment before running it.</p>
+<h4>Objectives of a designed experiment</h4>
+<ul>
+<li><strong>Screening:</strong> find the vital few factors among many (for example, fractional factorial or Plackett-Burman).</li>
+<li><strong>Characterization:</strong> estimate main effects and interactions for the important factors (full factorial).</li>
+<li><strong>Optimization:</strong> find the best settings, using curvature (response surface, central composite).</li>
+<li><strong>Robustness:</strong> find settings where the output is insensitive to noise factors (Taguchi approach).</li>
+</ul>
+<h4>Design considerations</h4>
+<ul>
+<li>Number of factors and levels, and the cost and time per run.</li>
+<li>Randomization of run order, to protect against drift and lurking variables.</li>
+<li>Replication, to estimate pure error. Blocking, to remove known nuisance sources such as batch or day.</li>
+<li>Resolution and confounding: which effects must be clear of each other.</li>
+<li>Center points, to check for curvature.</li>
+</ul>
+<h4>Steps</h4>
+<ol><li>Define the response and factors (cause and effect, FMEA).</li><li>Choose the design and run order.</li><li>Run and record.</li><li>Analyze effects, residuals and model fit.</li><li>Confirm the best settings with a confirmation run.</li></ol>
+`},
+{id:"doe-models", title:"Improve: full factorial models, quadratic terms and model fit", html:`
+<p>Syllabus 4.4. Turn effects into a predictive equation.</p>
+<h4>From effects to a model (coded units)</h4>
+<p>For a 2² design, each coefficient is half the effect (because the coded levels run from −1 to +1).</p>
+<div class="example"><strong>Worked example (same data as the DOE section):</strong>
+<br>Responses: (1) = 20, a = 30, b = 25, ab = 55
+<br>Grand mean = (20 + 30 + 25 + 55) ÷ 4 = 32.5
+<br>Effect A = 20 → coefficient 10. Effect B = ((25 + 55) ÷ 2) − ((20 + 30) ÷ 2) = 15 → coefficient 7.5. Effect AB = 10 → coefficient 5.
+<br>Model: Y = 32.5 + 10A + 7.5B + 5AB
+<br>Check at A = +1, B = +1: 32.5 + 10 + 7.5 + 5 = 55 ✓</div>
+<h4>Center points and curvature</h4>
+<div class="formula">Curvature = mean(center points) − mean(factorial points)
+Example: center mean 40, factorial mean 32.5 → curvature = 7.5
+If the curvature test is significant (p below α), add axial points and fit a quadratic model.</div>
+<h4>Quadratic (second-order) model</h4>
+<p>Y = b0 + b1·A + b2·B + b12·AB + b11·A² + b22·B². The squared terms capture the curved response that the linear model misses.</p>
+<h4>Model fit checks</h4>
+<ul>
+<li><strong>Lack of fit p-value above 0.05:</strong> no evidence the model is wrong.</li>
+<li><strong>R², adjusted R², predicted R²:</strong> predicted R² close to adjusted R² means the model predicts well.</li>
+<li><strong>Residuals:</strong> random around zero, no funnel, no pattern over run order.</li>
+<li><strong>Balanced and orthogonal designs:</strong> each factor has equal runs at each level, so effects are estimated independently.</li>
+</ul>
+`},
+{id:"control-lean", title:"Control: lean controls, 5S control, kanban and poka-yoke", html:`
+<p>Syllabus 5.1. Lean controls keep the improved process running the way it was designed.</p>
+<h4>5S control methods</h4>
+<ul>
+<li>Visual boards and shadow boards that show where things belong.</li>
+<li>Checklists and 5S audits on a fixed schedule, with scores tracked over time.</li>
+<li>Standard work instructions that define the standard (the fifth S, Sustain, depends on this).</li>
+</ul>
+<h4>Kanban</h4>
+<p>Kanban is a pull signal. A card or container tells upstream when to produce more. The number of kanbans limits work in progress.</p>
+<div class="formula">Number of kanbans K = (D × L × (1 + safety)) ÷ C
+
+D = daily demand, L = replenishment lead time (days), C = units per container
+Example: D = 100 units/day, L = 2 days, safety = 10%, C = 20
+  K = (100 × 2 × 1.10) ÷ 20 = 11 containers</div>
+<h4>Poka-yoke (mistake-proofing)</h4>
+<ul>
+<li><strong>Prevention:</strong> design the error out, such as a part that only fits one way.</li>
+<li><strong>Detection:</strong> catch the error immediately, such as a sensor that stops the machine.</li>
+<li><strong>Warning:</strong> signal the operator, such as an alarm or a light.</li>
+</ul>
+<div class="tip"><strong>Exam tip:</strong> prevention beats detection, and detection beats relying on inspection after the fact.</div>
+`},
+{id:"advanced-charts", title:"Control: X-bar S, U, CUSUM and EWMA charts", html:`
+<p>Syllabus 5.2 (remaining chart types). Know which chart fits which data and shift size.</p>
+<h4>X-bar S chart (subgroups of 10 or more)</h4>
+<div class="formula">X̄ chart: UCL = X̄̄ + A3 × S̄     LCL = X̄̄ − A3 × S̄
+S chart: UCL = B4 × S̄         LCL = B3 × S̄
+Use S̄ (average of subgroup standard deviations), not R̄, for larger subgroups.</div>
+<h4>U chart (defects per unit, varying area)</h4>
+<div class="formula">ū = total defects ÷ total area
+UCL = ū + 3 √(ū ÷ n_i)    LCL = ū − 3 √(ū ÷ n_i), floored at 0
+Example: ū = 2.0, n = 4 → UCL = 2 + 3 × 0.707 = 4.12, LCL = 0 (since −0.12 is below zero)</div>
+<h4>CUSUM (cumulative sum)</h4>
+<div class="formula">S_high,i = max(0, S_high,i−1 + (x_i − μ0) − k)
+S_low,i  = max(0, S_low,i−1 − (x_i − μ0) − k)
+k = slack (usually 0.5σ), signal when S exceeds h (often 4σ or 5σ)
+
+Example: μ0 = 50, σ = 2, k = 1
+  x = 52 → S = max(0, 0 + 2 − 1) = 1
+  x = 53 → S = max(0, 1 + 3 − 1) = 3
+  x = 51 → S = max(0, 3 + 1 − 1) = 3</div>
+<h4>EWMA (exponentially weighted moving average)</h4>
+<div class="formula">z_i = λ × x_i + (1 − λ) × z_(i−1)
+Steady-state limits: μ0 ± L × σ × √(λ ÷ (2 − λ))
+
+Example: λ = 0.2, L = 3, σ = 2
+  factor = √(0.2 ÷ 1.8) = 0.333 → limits = 50 ± 3 × 2 × 0.333 = 50 ± 2</div>
+<div class="tip"><strong>Exam tip:</strong> CUSUM and EWMA react faster to small, sustained shifts. Shewhart charts (X̄-R, I-MR) are better for large shifts.</div>
+`},
+{id:"control-plan-costs", title:"Control: cost-benefit analysis and response plans", html:`
+<p>Syllabus 5.3. Not every control is worth its cost.</p>
+<h4>Cost-benefit analysis</h4>
+<div class="formula">Net annual benefit = Annual savings from control − Annual cost of control
+Example: savings 40,000 − cost 15,000 = net benefit 25,000 per year</div>
+<p>Include inspection time, data collection, training, and the cost of a missed signal. A control with a high cost and tiny risk reduction is hard to justify.</p>
+<h4>Elements of the control plan</h4>
+<ul>
+<li>Process step and characteristic (the X or Y being controlled).</li>
+<li>Specification or target, and the measurement method.</li>
+<li>Sample size and frequency, and who measures.</li>
+<li>Control method (chart, poka-yoke, audit), and where the record is kept.</li>
+</ul>
+<h4>Elements of the response (reaction) plan</h4>
+<ul>
+<li>The trigger: what signal starts the response (for example, a point beyond 3σ).</li>
+<li>Immediate containment: what to do with suspect product.</li>
+<li>Root cause step, corrective action, and who is notified.</li>
+<li>When the process returns to control, and who signs off.</li>
+</ul>
+`}
+];
+const ORDER = ["dmaic", "lean", "define-metrics", "define", "project-selection", "measure-process", "data", "graphical", "msa", "capability", "discrete", "multivari", "inference", "tests", "nonparam", "regression", "multireg", "doe-intro", "doe", "doe-models", "improve-tools", "control-lean", "control-charts", "advanced-charts", "control-plan", "control-plan-costs"];
+const STUDY = ORDER.map(id=>STUDY_ALL.find(s=>s.id===id)).filter(Boolean);
+if(STUDY.length!==STUDY_ALL.length) console.warn('Some study sections are not in ORDER');
+const REFS = [
+{title:"DMAIC overview", search:"DMAIC explained", note:"Phases, deliverables and tools in order."},
+{title:"Lean principles, waste and value stream mapping", search:"lean waste value stream mapping", note:"DOWNTIME wastes, pull systems, takt and PCE."},
+{title:"Define: VOC, CTQ, SIPOC, charter, Kano", search:"Define phase VOC CTQ SIPOC charter", note:"Define-phase tools and the project charter."},
+{title:"Measure: process capability (Cp, Cpk) and sigma level", search:"process capability Cp Cpk sigma level DPMO", note:"Capability worked examples and the 1.5 sigma shift."},
+{title:"Measurement System Analysis and Gage R&R", search:"Gage R&R MSA repeatability reproducibility", note:"Bias, linearity, stability and %SV thresholds."},
+{title:"Hypothesis testing: p-value, Type I and II errors", search:"hypothesis testing p-value Type I Type II error", note:"H0, alpha, beta and power."},
+{title:"Choosing the statistical test (t-test, ANOVA, chi-square)", search:"which statistical test t-test ANOVA chi-square", note:"Test selection for Six Sigma projects."},
+{title:"Regression, residuals and VIF", search:"regression analysis residuals VIF multicollinearity", note:"R-squared, adjusted R-squared, predicted R-squared."},
+{title:"Design of Experiments: factorial, fractional, aliasing", search:"design of experiments fractional factorial resolution aliasing", note:"Run counts, main effects, interactions, resolution."},
+{title:"Control charts: X-bar R, I-MR, p, np, c, u", search:"control charts X-bar R I-MR p np c u", note:"Chart selection and limit formulas."},
+{title:"FMEA, RPN and solution selection", search:"FMEA RPN risk priority number", note:"Severity, occurrence, detection."},
+{title:"5S, SMED, poka-yoke and OEE", search:"5S SMED poka-yoke OEE", note:"Lean tools for flow and error prevention."},
+{title:"House of Quality (QFD)", search:"house of quality QFD", note:"Whats, hows, roof and relationship matrix."},
+{title:"Multi-vari analysis", search:"multi-vari analysis positional cyclical temporal", note:"Finding which family of variation is biggest."},
+{title:"Non-parametric tests (Mann-Whitney, Kruskal-Wallis, Wilcoxon)", search:"Mann-Whitney Kruskal-Wallis Wilcoxon nonparametric", note:"Tests for non-normal data."},
+{title:"CUSUM and EWMA control charts", search:"CUSUM EWMA control chart small shift", note:"Detecting small sustained shifts."},
+{title:"Box-Cox transformation and multiple regression", search:"Box-Cox transformation multiple regression prediction interval", note:"Normalizing residuals and prediction intervals."},
+{title:"Kanban, 5S control and poka-yoke", search:"kanban number of cards poka-yoke", note:"Lean control methods."},
+{title:"Project selection, payback, ROI and NPV", search:"project payback period ROI NPV Six Sigma", note:"Financial evaluation of projects."}
+];
+
+/* ============ STATE ============ */
+const KEY = 'iassc-progress-v1';
+const GHKEY = 'iassc-gh-settings';
+let state = {completed:{}, notes:{}, quizHistory:[]};
+function loadState(){
+  try{ const raw = localStorage.getItem(KEY); if(raw) state = Object.assign(state, JSON.parse(raw)); }catch(e){}
+}
+function saveState(){
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+}
+function getGH(){ try{ return JSON.parse(localStorage.getItem(GHKEY)||'{}'); }catch(e){ return {}; } }
+function setGH(v){ try{ localStorage.setItem(GHKEY, JSON.stringify(v)); }catch(e){} }
+
+/* ============ TABS ============ */
+document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function showTab(name){
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active', b.dataset.tab===name));
+  ['study','quiz','reference','progress'].forEach(t=>document.getElementById('tab-'+t).classList.toggle('hidden', t!==name));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(name==='progress') renderProgress();
+}
+
+/* ============ STUDY ============ */
+let openSect = null;
+function renderSectList(){
+  const ul = document.getElementById('sectList'); ul.innerHTML='';
+  STUDY.forEach((s,i)=>{
+    const li = document.createElement('li');
+    const open = openSect===s.id;
+    const head = document.createElement('button');
+    head.className = 'acc-head'+(open?' open':'');
+    head.setAttribute('aria-expanded', String(open));
+    head.innerHTML = '<span>'+(i+1)+'. '+s.title+'</span><span class="acc-right">'+(state.completed[s.id]?'<span class="badge ok">Done</span>':'')+'<span class="chev">'+(open?'▴':'▾')+'</span></span>';
+    head.addEventListener('click',()=>{
+      openSect = open ? null : s.id;
+      renderSectList();
+      if(!open){ setTimeout(()=>{ const el=document.querySelector('.acc-head.open'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },50); }
+    });
+    li.appendChild(head);
+    if(open){
+      const body = document.createElement('div'); body.className='acc-body';
+      body.innerHTML = '<h2>'+s.title+'</h2>'+s.html+
+        '<h3>My notes</h3><p class="muted">Saved automatically on this device and included in GitHub sync.</p>'+
+        '<textarea id="noteBox" placeholder="Write your own notes, formulas and doubts here..."></textarea>'+
+        '<div class="btn-row"><button class="btn '+(state.completed[s.id]?'done':'')+'" id="markBtn">'+(state.completed[s.id]?'✓ Completed (tap to undo)':'Mark as complete')+'</button></div>';
+      li.appendChild(body);
+      const nb = body.querySelector('#noteBox');
+      nb.value = state.notes[s.id]||'';
+      let tm=null;
+      nb.addEventListener('input',()=>{ state.notes[s.id]=nb.value; clearTimeout(tm); tm=setTimeout(saveState,300); });
+      body.querySelector('#markBtn').addEventListener('click',()=>{
+        if(state.completed[s.id]) delete state.completed[s.id]; else state.completed[s.id]=true;
+        saveState(); renderSectList();
+      });
+    }
+    ul.appendChild(li);
+  });
+  const done = STUDY.filter(s=>state.completed[s.id]).length;
+  document.getElementById('studyCount').textContent = done;
+  document.getElementById('studyTotal').textContent = STUDY.length;
+  document.getElementById('studyBar').style.width = (done/STUDY.length*100)+'%';
+}
+function renderSect(){ renderSectList(); }
+
+function setConnected(on){
+  const g = getGH();
+  document.getElementById('ghForm').classList.toggle('hidden', on);
+  const c = document.getElementById('ghConnected');
+  if(!on){ c.classList.add('hidden'); c.innerHTML=''; return; }
+  c.classList.remove('hidden');
+  c.innerHTML = '<p><span class="badge ok">Connected</span> Syncing to <strong>'+escapeHTML(g.owner)+'/'+escapeHTML(g.repo)+'</strong> at <span class="mono">'+escapeHTML(g.path)+'</span>. Setup is done, so the token form is hidden.</p>'+
+    '<div class="btn-row"><button class="btn secondary" id="ghSaveNow">Save now</button><button class="btn secondary" id="ghLoadNow">Load latest</button><button class="btn ghost" id="ghChange">Change settings</button><button class="btn ghost" id="ghForgetNow">Disconnect</button></div>';
+  document.getElementById('ghSaveNow').addEventListener('click',()=>document.getElementById('ghSave').click());
+  document.getElementById('ghLoadNow').addEventListener('click',()=>document.getElementById('ghLoad').click());
+  document.getElementById('ghChange').addEventListener('click',()=>setConnected(false));
+  document.getElementById('ghForgetNow').addEventListener('click',()=>document.getElementById('ghForget').click());
+}
+
+/* ============ REFERENCES ============ */
+function renderRefs(){
+  const el = document.getElementById('refList'); el.innerHTML='';
+  REFS.forEach(r=>{
+    const q = encodeURIComponent('IASSC Lean Six Sigma Black Belt '+r.search);
+    const div = document.createElement('div'); div.className='refrow';
+    div.innerHTML = '<div><strong>'+r.title+'</strong><div class="muted">'+r.note+'</div></div>'+
+      '<a class="btn secondary" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+q+'&sp=CAI%253D">Watch on YouTube</a>';
+    el.appendChild(div);
+  });
+}
+
+/* ============ QUIZ ============ */
+let Q = {set:null, list:[], i:0, answers:[], timerId:null, left:0, locked:false};
+document.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>startSet(b.dataset.set)));
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function startSet(set){
+  Q.set = set; Q.list = QUESTIONS[set]; Q.i = 0; Q.answers = []; Q.left = SET_TIMES[set]*60;
+  document.getElementById('quizStart').classList.add('hidden');
+  document.getElementById('quizResult').classList.add('hidden');
+  document.getElementById('quizRun').classList.remove('hidden');
+  clearInterval(Q.timerId);
+  Q.timerId = setInterval(()=>{
+    Q.left--; tickTimer();
+    if(Q.left<=0){ clearInterval(Q.timerId); finishSet(true); }
+  },1000);
+  tickTimer(); renderQ();
+}
+function tickTimer(){
+  const m=Math.floor(Q.left/60), s=Q.left%60;
+  document.getElementById('qTimer').textContent = 'Time left '+m+':'+String(s).padStart(2,'0');
+}
+function renderQ(){
+  const q = Q.list[Q.i];
+  Q.locked = false;
+  document.getElementById('qMeta').textContent = q.set+' set, question '+q.num;
+  document.getElementById('qCount').textContent = 'Question '+(Q.i+1)+' of '+Q.list.length;
+  document.getElementById('qBar').style.width = (Q.i/Q.list.length*100)+'%';
+  document.getElementById('qText').textContent = q.q;
+  const opts = document.getElementById('qOpts'); opts.innerHTML='';
+  q.options.forEach(o=>{
+    const b = document.createElement('button'); b.className='opt'; b.dataset.l=o.letter;
+    b.innerHTML = '<span class="l">'+o.letter+'</span><span>'+escapeHTML(o.text)+'</span>';
+    b.addEventListener('click',()=>answer(o.letter));
+    opts.appendChild(b);
+  });
+  const hb = document.getElementById('qHintBox'); hb.classList.add('hidden'); hb.textContent='';
+  document.getElementById('qHint').classList.remove('hidden');
+  document.getElementById('qFeedback').innerHTML='';
+  document.getElementById('qNext').classList.add('hidden');
+  document.getElementById('qNext').textContent = (Q.i===Q.list.length-1)?'See results':'Next question';
+}
+document.getElementById('qHint').addEventListener('click',()=>{
+  const q = Q.list[Q.i]; const hb = document.getElementById('qHintBox');
+  hb.innerHTML = '<strong>💡 Hint:</strong> '+escapeHTML(q.hint);
+  hb.classList.remove('hidden');
+});
+function answer(letter){
+  if(Q.locked) return; Q.locked = true;
+  const q = Q.list[Q.i];
+  const ok = letter===q.answer;
+  Q.answers.push({id:q.id, chosen:letter, correct:ok});
+  document.querySelectorAll('#qOpts .opt').forEach(b=>{
+    b.disabled = true;
+    if(b.dataset.l===q.answer) b.classList.add('correct');
+    if(b.dataset.l===letter && !ok) b.classList.add('wrong');
+  });
+  document.getElementById('qHint').classList.add('hidden');
+  const fb = document.getElementById('qFeedback');
+  const pool = ok ? (GIFS.right.length? GIFS.right : null) : (GIFS.wrong.length? GIFS.wrong : null);
+  let media;
+  if(pool){
+    const url = pool[Math.floor(Math.random()*pool.length)];
+    media = '<img src="'+url+'" alt="'+(ok?'Good job':'Keep going')+'" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'emoji-gif\',textContent:\'👍\'}))">';
+  } else {
+    const list = ok?RIGHT_FALLBACK:WRONG_FALLBACK;
+    const pick = list[Math.floor(Math.random()*list.length)];
+    media = '<div class="emoji-gif '+(ok?'':'shake')+'">'+pick.e+'</div><div><strong>'+pick.t+'</strong></div>';
+  }
+  fb.innerHTML = '<div class="feedback '+(ok?'ok':'bad')+'"><div class="meme">'+media+'</div>'+
+    '<p><strong>'+(ok?'Correct!':'Not quite. The answer is '+q.answer+'.')+'</strong></p>'+
+    '<p>'+escapeHTML(q.explanation)+'</p></div>';
+  document.getElementById('qNext').classList.remove('hidden');
+  document.getElementById('qBar').style.width = ((Q.i+1)/Q.list.length*100)+'%';
+}
+document.getElementById('qNext').addEventListener('click',()=>{
+  if(Q.i===Q.list.length-1){ finishSet(false); return; }
+  Q.i++; renderQ();
+});
+document.getElementById('qQuit').addEventListener('click',()=>{ if(confirm('End this set now and see your score?')) finishSet(false); });
+function finishSet(timeout){
+  clearInterval(Q.timerId);
+  const answered = Q.answers.length;
+  const correct = Q.answers.filter(a=>a.correct).length;
+  const total = Q.list.length;
+  const pct = total? Math.round(correct/total*100) : 0;
+  const pass = correct/total >= PASS;
+  // score counts only answered questions over total questions
+  state.quizHistory.push({set:Q.set, date:new Date().toISOString(), correct, total, pct, answered, timeout});
+  saveState();
+  document.getElementById('quizRun').classList.add('hidden');
+  const r = document.getElementById('quizResult');
+  const wrongIds = Q.answers.filter(a=>!a.correct).map(a=>a.id);
+  const wrongList = wrongIds.length ? Q.list.filter(q=>wrongIds.includes(q.id)).map(q=>'<li>Q'+q.num+': '+escapeHTML(q.q)+' <span class="muted">(answer '+q.answer+')</span></li>').join('') : '<li>None. Perfect run.</li>';
+  r.innerHTML = '<h2>'+(timeout?'Time is up':'Set complete')+'</h2>'+
+    '<div class="center"><div class="score">'+pct+'%</div><p>'+correct+' correct out of '+total+' ('+answered+' answered)</p>'+
+    '<p>'+(pass?'<span class="badge ok">Exam-ready zone (80% or more)</span>':'<span class="badge">Below 80%: review the weak areas</span>')+'</p></div>'+
+    '<h3>Questions to revisit</h3><ul>'+wrongList+'</ul>'+
+    '<div class="btn-row"><button class="btn" id="again">Try another set</button></div>';
+  r.classList.remove('hidden');
+  document.getElementById('again').addEventListener('click',()=>{ r.classList.add('hidden'); document.getElementById('quizStart').classList.remove('hidden'); });
+  if(timeout) alert('Time is up. Your score has been recorded.');
+}
+function escapeHTML(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* ============ PROGRESS & SYNC ============ */
+function renderProgress(){
+  document.getElementById('pStudy').textContent = STUDY.filter(s=>state.completed[s.id]).length+' of '+STUDY.length;
+  document.getElementById('pQuiz').textContent = state.quizHistory.length;
+  const best = state.quizHistory.length? Math.max(...state.quizHistory.map(h=>h.pct))+'%' : '-';
+  document.getElementById('pBest').textContent = best;
+}
+document.getElementById('exportBtn').addEventListener('click',()=>{
+  const blob = new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download='iassc-progress-backup.json'; a.click();
+});
+document.getElementById('importFile').addEventListener('change',e=>{
+  const f = e.target.files[0]; if(!f) return;
+  const rd = new FileReader();
+  rd.onload = ()=>{ try{ state = Object.assign(state, JSON.parse(rd.result)); saveState(); renderSectList(); renderProgress(); alert('Backup imported.'); }catch(err){ alert('That file is not a valid backup.'); } };
+  rd.readAsText(f);
+});
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  if(confirm('Delete all notes, completion marks and quiz history on this device?')){ state={completed:{},notes:{},quizHistory:[]}; saveState(); renderSectList(); renderSect(); renderProgress(); }
+});
+
+function b64encode(str){ return btoa(unescape(encodeURIComponent(str))); }
+function b64decode(b64){ return decodeURIComponent(escape(atob(b64.replace(/\n/g,'')))); }
+function ghUrl(g){ return 'https://api.github.com/repos/'+encodeURIComponent(g.owner)+'/'+encodeURIComponent(g.repo)+'/contents/'+g.path.split('/').map(encodeURIComponent).join('/'); }
+function ghHeaders(g){ return {'Authorization':'Bearer '+g.token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}; }
+function ghMsg(t,ok){ const el=document.getElementById('ghMsg'); el.textContent=t; el.style.color = ok?'var(--ok)':'var(--bad)'; }
+function readGHForm(){
+  return {owner:document.getElementById('ghOwner').value.trim(), repo:document.getElementById('ghRepo').value.trim(),
+    branch:document.getElementById('ghBranch').value.trim()||'main', path:document.getElementById('ghPath').value.trim()||'data/iassc-progress.json',
+    token:document.getElementById('ghToken').value.trim()};
+}
+function fillGHForm(g){
+  document.getElementById('ghOwner').value=g.owner||''; document.getElementById('ghRepo').value=g.repo||'';
+  document.getElementById('ghBranch').value=g.branch||'main'; document.getElementById('ghPath').value=g.path||'data/iassc-progress.json';
+  document.getElementById('ghToken').value=g.token||'';
+}
+fillGHForm(getGH());
+document.getElementById('ghSave').addEventListener('click', async ()=>{
+  const g = readGHForm();
+  if(!g.owner||!g.repo||!g.token){ ghMsg('Enter owner, repo and token first.', false); return; }
+  setGH(g);
+  ghMsg('Saving...', true);
+  try{
+    let sha = null;
+    const get = await fetch(ghUrl(g)+'?ref='+encodeURIComponent(g.branch), {headers: ghHeaders(g)});
+    if(get.ok){ sha = (await get.json()).sha; }
+    else if(get.status!==404){ throw new Error('Read failed ('+get.status+'). Check the token and repo access.'); }
+    const body = {message:'Update IASSC progress '+new Date().toISOString(), content:b64encode(JSON.stringify(state,null,2)), branch:g.branch};
+    if(sha) body.sha = sha;
+    const put = await fetch(ghUrl(g), {method:'PUT', headers:Object.assign({'Content-Type':'application/json'},ghHeaders(g)), body:JSON.stringify(body)});
+    if(!put.ok){ const t = await put.text(); throw new Error('Save failed ('+put.status+'). '+t.slice(0,160)); }
+    ghMsg('Saved to GitHub at '+new Date().toLocaleTimeString()+'.', true);
+    setConnected(true);
+    document.getElementById('syncStatus').textContent = 'Synced to GitHub';
+  }catch(err){ ghMsg(err.message, false); }
+});
+document.getElementById('ghLoad').addEventListener('click', async ()=>{
+  const g = readGHForm();
+  if(!g.owner||!g.repo||!g.token){ ghMsg('Enter owner, repo and token first.', false); return; }
+  setGH(g);
+  ghMsg('Loading...', true);
+  try{
+    const res = await fetch(ghUrl(g)+'?ref='+encodeURIComponent(g.branch), {headers: ghHeaders(g)});
+    if(res.status===404){ ghMsg('No file yet at that path. Save first.', false); return; }
+    if(!res.ok) throw new Error('Load failed ('+res.status+').');
+    const data = await res.json();
+    state = Object.assign({completed:{},notes:{},quizHistory:[]}, JSON.parse(b64decode(data.content)));
+    saveState(); renderSectList(); renderSect(); renderProgress();
+    ghMsg('Loaded from GitHub.', true);
+    setConnected(true);
+    document.getElementById('syncStatus').textContent = 'Synced to GitHub';
+  }catch(err){ ghMsg(err.message, false); }
+});
+document.getElementById('ghForget').addEventListener('click',()=>{ setGH({}); fillGHForm({}); setConnected(false); ghMsg('Disconnected. Token removed from this device.', true); });
+
+/* ============ INIT ============ */
+loadState();
+renderSectList(); renderRefs(); renderProgress(); if(getGH().token && getGH().owner && getGH().repo) setConnected(true);
+</script>
+</body>
+</html>
