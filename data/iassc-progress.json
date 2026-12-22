@@ -1,5 +1,9 @@
 {
-  "completed": {},
-  "notes": {},
+  "completed": {
+    "dmaic": true
+  },
+  "notes": {
+    "dmaic": "Test"
+  },
   "quizHistory": []
 }
