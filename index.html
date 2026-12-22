@@ -54,6 +54,17 @@ label.small{font-size:13px;color:var(--muted);display:block;margin:8px 0 4px}
 .sect-list{display:grid;gap:8px;margin:0 0 16px;padding:0;list-style:none}
 .acc-head{width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px;cursor:pointer;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:8px}
 .acc-head.open{border-color:var(--accent);background:var(--accent-soft)}
+.acc-head{font-weight:600;padding:14px 16px;transition:background .15s,border-color .15s}
+.acc-head:hover{background:#f8faff;border-color:#c7d4f5}
+.acc-head .chev{font-size:14px}
+.sect-num{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:700;margin-right:10px;flex:0 0 28px}
+.acc-title{display:flex;align-items:center;min-width:0}
+.study-intro{font-size:14px;color:var(--muted);margin:0 0 12px}
+.study-head{position:sticky;top:var(--hdr,150px);z-index:5;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 16px;margin:0 0 14px}
+.sh-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px}
+.sh-count{color:var(--muted);font-size:14px;white-space:nowrap}
+.study-head .progressbar{margin:8px 0 0}
+.sect-list{gap:10px}
 .acc-body{background:#fff;border:1px solid var(--accent);border-radius:var(--radius);padding:18px;margin:-2px 0 6px;box-shadow:var(--shadow)}
 .acc-right{display:flex;gap:8px;align-items:center}
 .chev{color:var(--muted)}
@@ -117,11 +128,10 @@ a{color:var(--accent)}
 
 <!-- STUDY -->
 <section id="tab-study">
-  <div class="card">
-    <h2>Study material</h2>
-    <p class="muted">Sections follow the IASSC Black Belt syllabus (PeopleCert v1.1) in phase order. Approximate exam weighting: Define 13%, Measure 21%, Analyze 27%, Improve 17%, Control 22%.</p><p class="muted">Read each section, make notes in the box, then press <strong>Mark as complete</strong>. Progress is saved on this device and can sync to GitHub.</p>
+  <p class="study-intro">Sections follow the IASSC Black Belt syllabus (PeopleCert v1.1) in phase order. Approximate exam weighting: Define 13%, Measure 21%, Analyze 27%, Improve 17%, Control 22%. Tap a section to open it. Tap it again to close.</p>
+  <div class="study-head">
+    <div class="sh-row"><strong>Study material</strong><span class="sh-count"><span id="studyCount">0</span> of <span id="studyTotal">0</span> complete</span></div>
     <div class="progressbar"><div id="studyBar"></div></div>
-    <p class="muted"><span id="studyCount">0</span> of <span id="studyTotal">0</span> sections complete</p>
   </div>
   <ul class="sect-list" id="sectList"></ul>
 </section>
@@ -200,6 +210,7 @@ a{color:var(--accent)}
     <div class="btn-row">
       <button class="btn" id="ghSave">Save to GitHub</button>
       <button class="btn secondary" id="ghLoad">Load from GitHub</button>
+      <button class="btn secondary" id="ghTest">Test connection</button>
       <button class="btn ghost" id="ghForget">Forget token on this device</button>
     </div>
     </div>
@@ -970,7 +981,7 @@ function renderSectList(){
     const head = document.createElement('button');
     head.className = 'acc-head'+(open?' open':'');
     head.setAttribute('aria-expanded', String(open));
-    head.innerHTML = '<span>'+(i+1)+'. '+s.title+'</span><span class="acc-right">'+(state.completed[s.id]?'<span class="badge ok">Done</span>':'')+'<span class="chev">'+(open?'▴':'▾')+'</span></span>';
+    head.innerHTML = '<span class="acc-title"><span class="sect-num">'+(i+1)+'</span><span>'+s.title+'</span></span><span class="acc-right">'+(state.completed[s.id]?'<span class="badge ok">Done</span>':'')+'<span class="chev">'+(open?'▴':'▾')+'</span></span>';
     head.addEventListener('click',()=>{
       openSect = open ? null : s.id;
       renderSectList();
@@ -1009,10 +1020,11 @@ function setConnected(on){
   if(!on){ c.classList.add('hidden'); c.innerHTML=''; return; }
   c.classList.remove('hidden');
   c.innerHTML = '<p><span class="badge ok">Connected</span> Syncing to <strong>'+escapeHTML(g.owner)+'/'+escapeHTML(g.repo)+'</strong> at <span class="mono">'+escapeHTML(g.path)+'</span>. Setup is done, so the token form is hidden.</p>'+
-    '<div class="btn-row"><button class="btn secondary" id="ghSaveNow">Save now</button><button class="btn secondary" id="ghLoadNow">Load latest</button><button class="btn ghost" id="ghChange">Change settings</button><button class="btn ghost" id="ghForgetNow">Disconnect</button></div>';
+    '<div class="btn-row"><button class="btn secondary" id="ghSaveNow">Save now</button><button class="btn secondary" id="ghLoadNow">Load latest</button><button class="btn secondary" id="ghTestNow">Test connection</button><button class="btn ghost" id="ghChange">Change settings</button><button class="btn ghost" id="ghForgetNow">Disconnect</button></div>';
   document.getElementById('ghSaveNow').addEventListener('click',()=>document.getElementById('ghSave').click());
   document.getElementById('ghLoadNow').addEventListener('click',()=>document.getElementById('ghLoad').click());
   document.getElementById('ghChange').addEventListener('click',()=>setConnected(false));
+  document.getElementById('ghTestNow').addEventListener('click',ghTest);
   document.getElementById('ghForgetNow').addEventListener('click',()=>document.getElementById('ghForget').click());
 }
 
@@ -1204,10 +1216,27 @@ document.getElementById('ghLoad').addEventListener('click', async ()=>{
     document.getElementById('syncStatus').textContent = 'Synced to GitHub';
   }catch(err){ ghMsg(err.message, false); }
 });
+document.getElementById('ghTest').addEventListener('click', ghTest);
+async function ghTest(){
+  const g = readGHForm();
+  if(!g.owner||!g.repo||!g.token){ ghMsg('Enter owner, repo and token first.', false); return; }
+  ghMsg('Testing connection...', true);
+  try{
+    const r = await fetch('https://api.github.com/repos/'+encodeURIComponent(g.owner)+'/'+encodeURIComponent(g.repo), {headers: ghHeaders(g)});
+    if(r.status===401) throw new Error('Token rejected (401). Create a new token and paste it again.');
+    if(r.status===404) throw new Error('Repo not found (404). Check the owner and repo name, and that this token has this repo selected.');
+    if(!r.ok) throw new Error('Test failed ('+r.status+').');
+    const d = await r.json();
+    const canWrite = !!(d.permissions && d.permissions.push);
+    ghMsg(canWrite ? 'Connection OK. Repo found and the token can save (write).' : 'Repo found, but the token is read-only. Set Contents to Read and write.', canWrite);
+  }catch(err){ ghMsg(err.message, false); }
+}
 document.getElementById('ghForget').addEventListener('click',()=>{ setGH({}); fillGHForm({}); setConnected(false); ghMsg('Disconnected. Token removed from this device.', true); });
 
 /* ============ INIT ============ */
 loadState();
+function setHdr(){ document.documentElement.style.setProperty('--hdr', document.querySelector('header.top').offsetHeight+'px'); }
+setHdr(); window.addEventListener('resize', setHdr);
 renderSectList(); renderRefs(); renderProgress(); if(getGH().token && getGH().owner && getGH().repo) setConnected(true);
 </script>
 </body>
